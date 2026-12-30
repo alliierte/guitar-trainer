@@ -1,206 +1,287 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Гриф-тренер: пентатоника, CAGED, лады</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d12">
+<title>Гриф-тренер</title>
 <style>
-:root{--bg:#0f1117;--card:#1a1d27;--line:#2c3040;--tx:#e8eaf0;--mut:#8b90a3;--acc:#4cc9f0;--root:#ff6b6b;--chord:#ffd166;--ok:#5be37d}
+:root{--bg:#0f1117;--card:#1a1d27;--line:#2c3040;--tx:#e8eaf0;--mut:#8b90a3;--acc:#4cc9f0;--ok:#5be37d;--bad:#ff5a5f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
-header{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#0b0d12;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-header button{flex:1;min-width:90px}
+header{display:flex;gap:6px;padding:8px;background:#0b0d12;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header button{flex:1;padding:10px 4px;font-size:14px}
 button,select,input{font:inherit}
 button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#001018;border-color:var(--acc);font-weight:600}
 button:disabled{opacity:.4;cursor:not-allowed}
 select,input[type=number]{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px}
-main{max-width:1100px;margin:0 auto;padding:12px}
+main{max-width:1000px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .mut{color:var(--mut)}h2,h3{margin:.2em 0}
 .fb{width:100%;overflow-x:auto}.fb svg{min-width:760px;width:100%;height:auto}
-.stage{margin:14px 0 6px;color:var(--acc);font-weight:700}
+.stage{margin:16px 0 6px;color:var(--acc);font-weight:700}
 .step{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:#141722}
-.step.cur{border-color:var(--acc)}.step.done .t{color:var(--ok)}
-.badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;flex:none}
+.step.next{border-color:var(--acc)}.step.done .t{color:var(--ok)}.step.lock{opacity:.4}
+.badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;flex:none}
 .step.done .badge{background:var(--ok);color:#00220a}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .chk input{width:22px;height:22px;margin-top:2px}
 .big{font-size:44px;font-weight:700;line-height:1}
 .days{display:flex;gap:4px;align-items:flex-end;height:90px}.days div{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
-.beat{width:16px;height:16px;border-radius:50%;background:var(--line);display:inline-block}.beat.hit{background:var(--acc)}
 .leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .hide{display:none}
+.tgt{font-size:56px;font-weight:800;text-align:center;line-height:1.1;min-height:62px}
+.verd{font-size:26px;font-weight:700;text-align:center;padding:12px;border-radius:12px;background:#141722;min-height:54px}
+.verd.ok{background:#12351f;color:var(--ok)}.verd.bad{background:#3a1519;color:var(--bad)}
+.meter{height:10px;background:var(--line);border-radius:6px;position:relative;margin:8px 0}.meter i{position:absolute;top:-3px;width:4px;height:16px;background:var(--acc);border-radius:2px;left:50%}
+.qb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.qb button{padding:14px}
+.korg{background:linear-gradient(#2b2f3a,#1b1e26);border:2px solid #3a3f4d;border-radius:20px;padding:16px}
+.lcd{background:#b9d3a8;color:#1d2a16;border-radius:10px;padding:10px 16px;box-shadow:inset 0 3px 8px #0006;font-family:ui-monospace,Menlo,monospace}
+.lcdTop{display:flex;justify-content:space-between;font-weight:700}.lcdBpm{font-size:92px;font-weight:800;text-align:center;line-height:1}
+.leds{display:flex;gap:8px;justify-content:center;margin-top:6px}.led{width:18px;height:18px;border-radius:50%;background:#7e9a6e;border:2px solid #3b4a33}.led.hit{background:#e5322d;border-color:#7a1411}.led.acc.hit{background:#ff9d00}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kb button{padding:14px 0;font-size:18px;font-weight:700}
+#mDial{width:100%;accent-color:var(--acc);height:36px}
+.go{flex:1;font-size:22px;padding:16px}
 </style></head><body>
 <header>
-<button data-tab="path" class="on">Путь</button><button data-tab="lesson">Занятие</button>
-<button data-tab="free">Гриф</button><button data-tab="stats">Прогресс</button>
+<button data-tab="path" class="on">Путь</button><button data-tab="lesson">Занятие</button><button data-tab="metro">Метроном</button><button data-tab="free">Гриф</button><button data-tab="stats">Итоги</button>
 </header>
 <main>
 <section id="path"></section>
 <section id="lesson" class="hide">
  <div class="card"><div class="row"><div style="flex:1"><div class="mut" id="lStage"></div><h2 id="lTitle"></h2><div id="lDesc" class="mut"></div></div>
- <div style="text-align:right"><div class="big" id="timer">00:00</div><button id="tBtn" class="pri" style="margin-top:6px">Старт занятия</button></div></div></div>
- <div class="card"><div class="fb" id="fbL"></div><div class="leg mut" id="legL"></div></div>
- <div class="card"><h3>Контроль</h3><div id="ctl"></div></div>
- <div class="card"><h3>Задачи шага</h3><div id="chk"></div><div class="row" style="margin-top:12px"><button id="doneBtn" class="pri" disabled>Шаг пройден</button><span class="mut" id="doneNote"></span></div></div>
+ <div style="text-align:right"><div class="big" id="timer">00:00</div><button id="tBtn" class="pri" style="margin-top:6px">Старт</button></div></div></div>
+ <div class="card hide" id="circCard"><div id="circ" style="text-align:center"></div></div>
+ <div class="card" id="fbCard"><div class="fb" id="fbL"></div><div class="leg mut" id="legL"></div><div id="ctl" style="margin-top:8px"></div></div>
+ <div class="card"><h3>Проверка</h3>
+  <div class="row"><button id="micBtn">Включить микрофон</button><button id="tstBtn" class="pri">Начать проверку</button><span id="det" class="mut">микрофон выключен</span></div>
+  <div class="meter"><i id="cm"></i></div>
+  <div class="tgt" id="tgt"></div><div class="verd" id="verd">Нажмите «Начать проверку»</div>
+  <div class="mut" id="prog" style="margin-top:6px"></div><div id="quizBox"></div>
+  <label class="mut" style="display:block;margin-top:8px"><input type="checkbox" id="man"> Нет микрофона: засчитать проверку вручную</label></div>
+ <div class="card"><div class="row"><b>Метроном:</b><button id="mini" class="pri">▶</button><button id="mMinus">−</button><b id="miniBpm">60</b><button id="mPlus">+</button><button id="dBtn">Дрон</button></div></div>
+ <div class="card"><h3>Задачи</h3><div id="chk"></div><div class="row" style="margin-top:12px"><button id="doneBtn" class="pri" disabled>Шаг пройден</button><span class="mut" id="doneNote"></span></div></div>
 </section>
-<section id="free" class="hide">
- <div class="card"><div class="fb" id="fbF"></div><div class="leg mut" id="legF"></div></div>
- <div class="card"><div id="ctlF"></div></div>
-</section>
+<section id="metro" class="hide"><div class="korg">
+ <div class="lcd"><div class="lcdTop"><span id="mSig">4/4</span><span id="mName">Andante</span><span>BPM</span></div><div class="lcdBpm" id="mBpm">60</div><div class="leds" id="mLeds"></div></div>
+ <div class="kb"><button data-d="-5">−5</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="5">+5</button></div>
+ <input type="range" id="mDial" min="30" max="250" value="60">
+ <div class="row" style="margin-top:10px"><button id="tap" class="go">TAP</button><button id="mGo" class="go pri">START</button></div>
+ <div class="row" style="margin-top:12px">
+  <label>Размер <select id="mSigSel"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="6">6/8</option><option value="7">7/8</option></select></label>
+  <label>Деление <select id="mSub"><option value="1">♩ четверти</option><option value="2">♪♪ восьмые</option><option value="3">триоли</option><option value="4">♬ шестнадцатые</option></select></label>
+  <label>Звук <select id="mSnd"><option value="click">Click</option><option value="wood">Wood</option><option value="beep">Beep</option><option value="bell">Bell</option></select></label>
+  <label>Громкость <input type="range" id="mVol" min="0.1" max="1" step="0.05" value="0.8"></label></div>
+ <div class="row" style="margin-top:12px"><label><input type="checkbox" id="auto"> Ускорение +<input type="number" id="aStep" value="2" style="width:56px"> BPM каждые <input type="number" id="aBars" value="8" style="width:56px"> тактов до <input type="number" id="bpmMax" value="100" style="width:68px"></label></div>
+ <div class="row" style="margin-top:12px"><b>Тон:</b><select id="toneSel"></select><button id="toneBtn">Играть тон</button><span class="mut">A4 = 440 Гц</span></div>
+</div></section>
+<section id="free" class="hide"><div class="card"><div class="fb" id="fbF"></div><div class="leg mut" id="legF"></div></div><div class="card"><div id="ctlF"></div></div></section>
 <section id="stats" class="hide"></section>
-<div class="card" id="tools">
- <h3>Метроном, дрон, микрофон</h3>
- <div class="row">
-  <button id="mBtn" class="pri">Метроном</button>
-  <label>BPM <input type="number" id="bpm" value="60" min="30" max="240" style="width:80px"></label>
-  <label><input type="checkbox" id="auto"> +2 BPM каждые 8 тактов до <input type="number" id="bpmMax" value="100" style="width:70px"></label>
-  <span id="beats"></span>
- </div>
- <div class="row" style="margin-top:10px">
-  <button id="dBtn">Дрон на корне</button>
-  <button id="micBtn">Микрофон</button>
-  <button id="qBtn" disabled>Проверка нот</button>
-  <span id="det" class="mut">—</span><span id="quiz"></span>
- </div>
-</div>
 </main>
 <script>
 const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const KEYS=[['C',0],['Db',1],['D',2],['Eb',3],['E',4],['F',5],['F#',6],['G',7],['Ab',8],['A',9],['Bb',10],['B',11]];
-const OPEN=[40,45,50,55,59,64],SN=['6 (E)','5 (A)','4 (D)','3 (G)','2 (B)','1 (e)'];
-const SC={major:{n:'Мажор (ионийский)',iv:[0,2,4,5,7,9,11],par:0},dorian:{n:'Дорийский',iv:[0,2,3,5,7,9,10],par:10,ch:'Минор с натуральной 6-й ступенью: подчёркивай 6.'},
-phrygian:{n:'Фригийский',iv:[0,1,3,5,7,8,10],par:8,ch:'Минор с b2: испанский оттенок, подчёркивай b2.'},lydian:{n:'Лидийский',iv:[0,2,4,6,7,9,11],par:7,ch:'Мажор с #4: светлый, мечтательный, подчёркивай #4.'},
-mixolydian:{n:'Миксолидийский',iv:[0,2,4,5,7,9,10],par:5,ch:'Мажор с b7: блюзово-роковый, подчёркивай b7.'},aeolian:{n:'Эолийский (натур. минор)',iv:[0,2,3,5,7,8,10],par:3,ch:'Натуральный минор: b3, b6, b7.'},
-locrian:{n:'Локрийский',iv:[0,1,3,5,6,8,10],par:1,ch:'Минор с b2 и b5: неустойчивый, подчёркивай b5.'},
-pmin:{n:'Минорная пентатоника',iv:[0,3,5,7,10],par:3},pmaj:{n:'Мажорная пентатоника',iv:[0,2,4,7,9],par:0}};
+const OPEN=[40,45,50,55,59,64],SN=['6 (E)','5 (A)','4 (D)','3 (G)','2 (B)','1 (e)'],NAT=[0,2,4,5,7,9,11];
+const SC={major:{n:'Мажор',iv:[0,2,4,5,7,9,11],par:0},dorian:{n:'Дорийский',iv:[0,2,3,5,7,9,10],par:10,ch:'Минор с натуральной 6-й ступенью: подчёркивай 6.'},
+phrygian:{n:'Фригийский',iv:[0,1,3,5,7,8,10],par:8,ch:'Минор с b2: испанский оттенок.'},lydian:{n:'Лидийский',iv:[0,2,4,6,7,9,11],par:7,ch:'Мажор с #4: светлый, мечтательный.'},
+mixolydian:{n:'Миксолидийский',iv:[0,2,4,5,7,9,10],par:5,ch:'Мажор с b7: блюзово-роковый.'},aeolian:{n:'Эолийский (минор)',iv:[0,2,3,5,7,8,10],par:3,ch:'Натуральный минор.'},
+locrian:{n:'Локрийский',iv:[0,1,3,5,6,8,10],par:1,ch:'Минор с b2 и b5.'},pmin:{n:'Минорная пентатоника',iv:[0,3,5,7,10],par:3},pmaj:{n:'Мажорная пентатоника',iv:[0,2,4,7,9],par:0}};
 const SHAPES=[{n:'C',s:1,lo:-3,hi:1},{n:'A',s:1,lo:-1,hi:3},{n:'G',s:0,lo:-3,hi:1},{n:'E',s:0,lo:-1,hi:3},{n:'D',s:2,lo:-1,hi:3}];
 const DEG={0:'1',1:'b2',2:'2',3:'b3',4:'3',5:'4',6:'b5',7:'5',8:'b6',9:'6',10:'b7',11:'7'};
+const CIRC=[['C','Am',0],['G','Em',1],['D','Bm',2],['A','F#m',3],['E','C#m',4],['B','G#m',5],['F#','D#m',6],['Db','Bbm',-5],['Ab','Fm',-4],['Eb','Cm',-3],['Bb','Gm',-2],['F','Dm',-1]];
 const kn=pc=>KEYS.find(k=>k[1]==pc)[0];
 const S=[];const add=o=>S.push(Object.assign({id:'s'+S.length,bpm:60,min:10,pos:-1,str:null,chord:false},o));
-const STG=['1. Ноты на грифе','2. CAGED','3. Пентатоника','4. Мажорная гамма','5. Лады'];
+const STG=['1. Ноты на грифе','2. CAGED','3. Квинтовый круг','4. Импровизация'];
 [0,1,2,3,4,5].forEach(i=>add({stage:0,kind:'notes',title:'Ноты на струне '+SN[i],key:0,scale:'major',str:i,min:5}));
 add({stage:0,kind:'notes',title:'Все струны: натуральные ноты',key:0,scale:'major',min:8,bpm:50});
 SHAPES.forEach((s,p)=>add({stage:1,kind:'pos',title:'Форма '+s.n+' в C мажоре',key:0,scale:'major',pos:p,chord:true,bpm:50}));
-add({stage:1,kind:'link',title:'Все 5 форм в C подряд',key:0,scale:'major',chord:true,bpm:60});
-[7,2,9,4].forEach(k=>add({stage:1,kind:'link',title:'Все 5 форм в '+kn(k),key:k,scale:'major',chord:true,bpm:60}));
-SHAPES.forEach((s,p)=>add({stage:2,kind:'pos',title:'Am пентатоника, зона '+s.n,key:9,scale:'pmin',pos:p,bpm:60}));
-add({stage:2,kind:'link',title:'Am пентатоника: все 5 позиций',key:9,scale:'pmin',bpm:70});
-add({stage:2,kind:'link',title:'C мажорная пентатоника (те же ноты, корень C)',key:0,scale:'pmaj',bpm:70});
-[[4,'pmin'],[2,'pmin'],[7,'pmaj']].forEach(a=>add({stage:2,kind:'link',title:kn(a[0])+(a[1]=='pmin'?' минорная':' мажорная')+' пентатоника: 5 позиций',key:a[0],scale:a[1],bpm:70}));
-SHAPES.forEach((s,p)=>add({stage:3,kind:'pos',title:'C мажор, зона '+s.n,key:0,scale:'major',pos:p,bpm:60}));
-add({stage:3,kind:'link',title:'C мажор: все 5 позиций',key:0,scale:'major',bpm:70});
-[7,2,5].forEach(k=>add({stage:3,kind:'link',title:kn(k)+' мажор: все 5 позиций',key:k,scale:'major',bpm:70}));
-[['dorian',2],['phrygian',4],['lydian',5],['mixolydian',7],['locrian',11]].forEach(a=>add({stage:4,kind:'mode',title:kn(a[1])+' '+SC[a[0]].n+' (лады от C)',key:a[1],scale:a[0],drone:true,min:12}));
-[['dorian',9],['mixolydian',9],['lydian',9],['phrygian',9]].forEach(a=>add({stage:4,kind:'mode',title:'A '+SC[a[0]].n+' (параллельный)',key:a[1],scale:a[0],drone:true,min:12}));
-add({stage:4,kind:'jam',title:'Импровизация: A пентатоника + A дорийский над дроном',key:9,scale:'dorian',drone:true,min:20});
-const TASKS={notes:['Назови вслух каждую ноту, поднимаясь и спускаясь','Находи любую названную ноту за 2 секунды','Режим «Проверка нот»: 8 правильных подряд'],
-pos:['Сыграй позицию вверх и вниз в заданном темпе','Найди и назови все корни (красные)','Сыграй аккордовые тоны 1-3-5 и сам аккорд этой формы','Сыграй позицию над дроном 2 минуты без остановок'],
-link:['Проиграй все пять позиций снизу вверх и обратно','Переходи между соседними позициями через общие ноты','Импровизируй 2 минуты, меняя позиции'],
-mode:['Сыграй лад вверх и вниз над дроном','Найди и подчеркни характерную ноту','Сыграй 3 короткие фразы, заканчивая на корне','Сравни звук с ближайшей мажорной или минорной гаммой'],
-jam:['Сыграй 5 минут, не останавливаясь, над дроном','Чередуй пентатонику и дорийский лад','Запиши 3 удачные фразы (на телефон или в тетрадь)']};
-let ST;try{ST=JSON.parse(localStorage.getItem('gt')||'{}')}catch(e){ST={}}
-ST.done=ST.done||{};ST.chk=ST.chk||{};ST.mins=ST.mins||{};ST.cur=ST.cur||0;
-const save=()=>{try{localStorage.setItem('gt',JSON.stringify(ST))}catch(e){}};
+add({stage:1,kind:'link',title:'Все 5 форм в C подряд',key:0,scale:'major',chord:true});
+[7,2,9,4].forEach(k=>add({stage:1,kind:'link',title:'Все 5 форм в '+kn(k),key:k,scale:'major',chord:true}));
+const cstep=k=>add({stage:2,kind:'circ',title:kn(k)+' мажор: место в круге квинт',key:k,scale:'major',circle:true,bpm:60});
+[7,2,9,4].forEach(cstep);
+add({stage:2,kind:'quiz',qt:'next',title:'Тест: следующая тональность по кругу',scale:'major',key:0,min:5});
+[11,5,10,3].forEach(cstep);
+add({stage:2,kind:'quiz',qt:'sig',title:'Тест: знаки при ключе',scale:'major',key:0,min:5});
+add({stage:2,kind:'quiz',qt:'rel',title:'Тест: параллельный минор',scale:'major',key:0,min:5});
+SHAPES.forEach((s,p)=>add({stage:3,kind:'pos',title:'Am пентатоника, зона '+s.n,key:9,scale:'pmin',pos:p}));
+add({stage:3,kind:'link',title:'Am пентатоника: все 5 позиций',key:9,scale:'pmin',bpm:70});
+add({stage:3,kind:'jam',title:'Импровизация: Am пентатоника над дроном',key:9,scale:'pmin',drone:true,min:15});
+add({stage:3,kind:'link',title:'C мажорная пентатоника: 5 позиций',key:0,scale:'pmaj',bpm:70});
+[['dorian',2],['phrygian',4],['lydian',5],['mixolydian',7],['locrian',11]].forEach(a=>add({stage:3,kind:'mode',title:kn(a[1])+' '+SC[a[0]].n+' (лады от C)',key:a[1],scale:a[0],drone:true,min:12}));
+[['dorian',9],['mixolydian',9],['lydian',9],['phrygian',9]].forEach(a=>add({stage:3,kind:'mode',title:'A '+SC[a[0]].n+' (параллельный)',key:a[1],scale:a[0],drone:true,min:12}));
+add({stage:3,kind:'jam',title:'Импровизация: A дорийский над дроном',key:9,scale:'dorian',drone:true,min:15});
+add({stage:3,kind:'jam',title:'Финал: свободная импровизация в A миноре',key:9,scale:'aeolian',drone:true,min:20});
+const TASKS={notes:['Назови вслух ноту, поднимаясь и спускаясь по струне','Находи названную ноту за 2 секунды'],
+pos:['Сыграй позицию вверх и вниз в заданном темпе','Найди и назови все корни (красные)','Сыграй аккордовые тоны и их аккорд'],
+link:['Проиграй все позиции снизу вверх и обратно','Переходи между соседними позициями через общие ноты'],
+circ:['Назови знаки при ключе и параллельный минор','Сыграй гамму в двух разных позициях'],
+quiz:['Ответь без подсказок по кругу'],
+mode:['Сыграй лад вверх и вниз над дроном','Найди и подчеркни характерную ноту','Сыграй 3 фразы, заканчивая на корне'],
+jam:['Играй 5 минут подряд над дроном','Заканчивай фразы на корне или квинте']};
+let ST;try{ST=JSON.parse(localStorage.getItem('gt2')||'{}')}catch(e){ST={}}
+['done','chk','mins','pass','man'].forEach(k=>ST[k]=ST[k]||{});
+const save=()=>{try{localStorage.setItem('gt2',JSON.stringify(ST))}catch(e){}};
 const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);
+const nextIdx=()=>{const i=S.findIndex(s=>!ST.done[s.id]);return i<0?S.length:i};
+const unlocked=i=>i<=nextIdx();
 function names(root,sc){const par=(root+SC[sc].par)%12;return [1,3,5,8,10].includes(par)?FL:SH}
-function cells(c){const sc=SC[c.scale],par=(c.key+sc.par)%12,out=[];
- let wins=[];if(c.pos>=0){const sh=SHAPES[c.pos],r0=((par-OPEN[sh.s])%12+12)%12;[0,12].forEach(k=>wins.push([Math.max(0,r0+k+sh.lo),r0+k+sh.hi]))}
- for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const pc=(OPEN[s]+f)%12,d=((pc-c.key)%12+12)%12;if(!sc.iv.includes(d))continue;
-  let w=c.pos<0||wins.some(x=>f>=x[0]&&f<=x[1]);if(c.str!==null&&c.str!==undefined)w=s==c.str;
-  if(c.str!==null&&c.str!==undefined&&s!=c.str)continue;out.push({s,f,pc,d,w})}return out}
+function cells(c){const sc=SC[c.scale],par=(c.key+sc.par)%12,out=[],wins=[];
+ if(c.pos>=0){const sh=SHAPES[c.pos],r0=((par-OPEN[sh.s])%12+12)%12;[0,12].forEach(k=>wins.push([Math.max(0,r0+k+sh.lo),r0+k+sh.hi]))}
+ const hs=c.str!==null&&c.str!==undefined;
+ for(let s=0;s<6;s++){if(hs&&s!=c.str)continue;for(let f=0;f<=15;f++){const pc=(OPEN[s]+f)%12,d=((pc-c.key)%12+12)%12;if(!sc.iv.includes(d))continue;
+  out.push({s,f,pc,d,m:OPEN[s]+f,w:hs||c.pos<0||wins.some(x=>f>=x[0]&&f<=x[1]),w0:c.pos<0||(f>=wins[0][0]&&f<=wins[0][1])})}}return out}
 const X0=50,W=900,xf=f=>X0+W*(1-Math.pow(2,-f/12))/(1-Math.pow(2,-15/12));
-function draw(el,c,lab,chord){const sc=SC[c.scale],nm=names(c.key,c.scale);
- const third=sc.iv.includes(3)?3:4,fifth=sc.iv.includes(7)?7:6;
- let h='<svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1000" height="220" fill="#12151d" rx="10"/>';
+function draw(el,c,lab,chord,hl){const sc=SC[c.scale],nm=names(c.key,c.scale),third=sc.iv.includes(3)?3:4,fifth=sc.iv.includes(7)?7:6;
+ let h='<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="200" fill="#12151d" rx="10"/>';
  for(let f=0;f<=15;f++)h+=`<line x1="${xf(f)}" x2="${xf(f)}" y1="30" y2="180" stroke="${f==0?'#ddd':'#555'}" stroke-width="${f==0?5:2}"/>`;
- [3,5,7,9,15].forEach(f=>h+=`<circle cx="${(xf(f-1)+xf(f))/2}" cy="205" r="4" fill="#667"/>`);
- h+=`<circle cx="${(xf(11)+xf(12))/2-8}" cy="205" r="4" fill="#667"/><circle cx="${(xf(11)+xf(12))/2+8}" cy="205" r="4" fill="#667"/>`;
- for(let f=1;f<=15;f++)h+=`<text x="${(xf(f-1)+xf(f))/2}" y="218" font-size="10" fill="#667" text-anchor="middle" style="display:none">${f}</text>`;
- for(let r=0;r<6;r++)h+=`<line x1="${X0-30}" x2="${xf(15)}" y1="${30+r*30}" y2="${30+r*30}" stroke="#9aa" stroke-width="${1+(5-r)*.35}"/>`;
+ [3,5,7,9,15].forEach(f=>h+=`<circle cx="${(xf(f-1)+xf(f))/2}" cy="194" r="4" fill="#667"/>`);
+ h+=`<circle cx="${(xf(11)+xf(12))/2-8}" cy="194" r="4" fill="#667"/><circle cx="${(xf(11)+xf(12))/2+8}" cy="194" r="4" fill="#667"/>`;
+ for(let r=0;r<6;r++)h+=`<line x1="20" x2="${xf(15)}" y1="${30+r*30}" y2="${30+r*30}" stroke="#9aa" stroke-width="${1+(5-r)*.35}"/>`;
  cells(c).forEach(n=>{const x=n.f==0?25:(xf(n.f-1)+xf(n.f))/2,y=30+(5-n.s)*30;
   let col='#4cc9f0';if(n.d==0)col='#ff6b6b';else if(chord&&(n.d==third||n.d==fifth))col='#ffd166';else if(chord)col='#2b7a94';
   const t=lab=='name'?nm[n.pc]:lab=='deg'?DEG[n.d]:'';
+  if(hl!=null&&n.m==hl&&n.w&&n.w0)h+=`<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>`;
   h+=`<g opacity="${n.w?1:.1}"><circle cx="${x}" cy="${y}" r="12" fill="${col}"/><text x="${x}" y="${y+4}" font-size="11" font-weight="700" fill="#001018" text-anchor="middle">${t}</text></g>`});
  el.innerHTML=h+'</svg>'}
-const legend=`<span><i style="background:#ff6b6b"></i>корень</span><span><i style="background:#ffd166"></i>терция/квинта (при включённых аккордовых тонах)</span><span><i style="background:#4cc9f0"></i>ноты гаммы</span>`;
-let tabNow='path';
+const legend='<span><i style="background:#ff6b6b"></i>корень</span><span><i style="background:#ffd166"></i>терция/квинта</span><span><i style="background:#4cc9f0"></i>ноты гаммы</span><span class="mut">белый пунктир = нота для проверки</span>';
+const pl=(n,a)=>{n=Math.abs(n);const m=n%10,t=n%100;return n+' '+(m==1&&t!=11?a[0]:(m>=2&&m<=4&&(t<10||t>=20)?a[1]:a[2]))};
+const sigTxt=n=>n==0?'нет знаков':n>0?pl(n,['диез','диеза','диезов']):pl(n,['бемоль','бемоля','бемолей']);
+function drawCirc(i,hi){let h='<svg viewBox="-150 -150 300 300" style="max-width:320px;width:100%"><circle r="128" fill="#12151d" stroke="#2c3040"/><circle r="80" fill="#1a1d27" stroke="#2c3040"/>';
+ CIRC.forEach((c,k)=>{const a=(-90+30*k)*Math.PI/180,x=Math.cos(a),y=Math.sin(a),on=hi&&k==i;
+  h+=`<circle cx="${x*104}" cy="${y*104}" r="19" fill="${on?'#4cc9f0':'#222737'}"/><text x="${x*104}" y="${y*104+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'#001018':'#e8eaf0'}">${c[0]}</text>`;
+  h+=`<text x="${x*58}" y="${y*58+4}" text-anchor="middle" font-size="11" fill="${on?'#4cc9f0':'#8b90a3'}">${c[1]}</text>`});
+ h+='</svg>';if(hi){const c=CIRC[i],n=c[2];const ord=n>0?['F','C','G','D','A','E','B'].slice(0,n):['B','E','A','D','G','C','F'].slice(0,-n);
+  h+=`<div><b>${c[0]} мажор</b> · параллельный минор ${c[1]} · ${sigTxt(n)}${ord.length?': '+ord.join(' '):''}</div>`}$('circ').innerHTML=h}
+let cur=null,lab='name',T=null,tabNow='path',upd=()=>{};
 document.querySelectorAll('header button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-function show(t){tabNow=t;document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));['path','lesson','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));
- if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();window.scrollTo(0,0)}
-function renderPath(){const done=S.filter(s=>ST.done[s.id]).length;let h=`<div class="card"><div class="row"><h2 style="flex:1">Пошаговый путь</h2><b>${done} / ${S.length}</b></div><div class="bar"><i style="width:${done/S.length*100}%"></i></div>
- <p class="mut">Идём по порядку: ноты → CAGED → пентатоника → мажор → лады. Шаг засчитывается, когда отмечены все задачи. Занимайся 15–20 минут в день.</p></div>`;
- let last=-1;S.forEach((s,i)=>{if(s.stage!=last){last=s.stage;const a=S.filter(x=>x.stage==s.stage),d=a.filter(x=>ST.done[x.id]).length;h+=`<div class="stage">${STG[s.stage]} <span class="mut">(${d}/${a.length})</span></div>`}
-  h+=`<div class="step ${ST.done[s.id]?'done':''} ${i==ST.cur?'cur':''}" onclick="openStep(${i})"><div class="badge">${ST.done[s.id]?'✓':i+1}</div><div class="t" style="flex:1">${s.title}</div><div class="mut">${s.min} мин</div></div>`});
+function show(t){tabNow=t;document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));
+ ['path','lesson','metro','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));
+ if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();if(t=='metro')updM();window.scrollTo(0,0)}
+function renderPath(){const done=S.filter(s=>ST.done[s.id]).length,nx=nextIdx();
+ let h=`<div class="card"><div class="row"><h2 style="flex:1">Пошаговый путь</h2><b>${done} / ${S.length}</b></div><div class="bar"><i style="width:${done/S.length*100}%"></i></div>
+ <p class="mut">Следующий шаг открывается после прохождения предыдущего: задачи отмечены и проверка игры через микрофон пройдена.</p>${nx<S.length?`<button class="pri" onclick="openStep(${nx})">Продолжить: ${S[nx].title}</button>`:'<b>Все шаги пройдены!</b>'}</div>`;
+ let last=-1;S.forEach((s,i)=>{if(s.stage!=last){last=s.stage;const a=S.filter(x=>x.stage==s.stage),d=a.filter(x=>ST.done[x.id]).length;h+=`<div class="stage">${unlocked(i)?'':'🔒 '}${STG[s.stage]} <span class="mut">(${d}/${a.length})</span></div>`}
+  const dn=ST.done[s.id],lk=!unlocked(i);h+=`<div class="step ${dn?'done':''} ${i==nx?'next':''} ${lk?'lock':''}" onclick="openStep(${i})"><div class="badge">${dn?'✓':lk?'🔒':i+1}</div><div class="t" style="flex:1">${s.title}</div><div class="mut">${s.min} мин</div></div>`});
  $('path').innerHTML=h}
-function openStep(i){ST.cur=i;save();show('lesson')}
-function ctlHTML(c,withKey){const keys=KEYS.map(k=>`<option value="${k[1]}" ${k[1]==c.key?'selected':''}>${k[0]}</option>`).join('');
+function openStep(i){if(!unlocked(i)){alert('Сначала пройдите предыдущие шаги.');return}ST.cur=i;save();show('lesson')}
+function ctlHTML(c,full){const keys=KEYS.map(k=>`<option value="${k[1]}" ${k[1]==c.key?'selected':''}>${k[0]}</option>`).join('');
  const scs=Object.keys(SC).map(k=>`<option value="${k}" ${k==c.scale?'selected':''}>${SC[k].n}</option>`).join('');
- const ps=['<option value="-1">Весь гриф</option>'].concat(SHAPES.map((s,i)=>`<option value="${i}" ${c.pos==i?'selected':''}>Зона CAGED: ${s.n}</option>`)).join('');
- return `<div class="row">${withKey?`<label>Тональность <select id="cK">${keys}</select></label><label>Гамма <select id="cS">${scs}</select></label>`:''}
- <label>Позиция <select id="cP">${ps.replace(`value="-1"`,`value="-1" ${c.pos<0?'selected':''}`)}</select></label>
+ const ps=`<option value="-1" ${c.pos<0?'selected':''}>Весь гриф</option>`+SHAPES.map((s,i)=>`<option value="${i}" ${c.pos==i?'selected':''}>Зона CAGED: ${s.n}</option>`).join('');
+ return `<div class="row">${full?`<label>Тональность <select id="cK">${keys}</select></label><label>Гамма <select id="cS">${scs}</select></label><label>Позиция <select id="cP">${ps}</select></label>`:''}
  <label>Подписи <select id="cL"><option value="name">Ноты</option><option value="deg">Ступени</option><option value="none">Скрыть</option></select></label>
  <label><input type="checkbox" id="cC" ${c.chord?'checked':''}> Аккордовые тоны</label></div>`}
-let cur=null,lab='name';
-function bindCtl(drawFn){const g=id=>$(id);
- if(g('cK'))g('cK').onchange=e=>{cur.key=+e.target.value;drawFn()};if(g('cS'))g('cS').onchange=e=>{cur.scale=e.target.value;drawFn()};
- g('cP').onchange=e=>{cur.pos=+e.target.value;drawFn()};g('cL').onchange=e=>{lab=e.target.value;drawFn()};g('cC').onchange=e=>{cur.chord=e.target.checked;drawFn()};g('cL').value=lab}
-function renderLesson(){const s=S[ST.cur];cur=Object.assign({},s);
- $('lStage').textContent=STG[s.stage]+' · шаг '+(ST.cur+1)+' из '+S.length;$('lTitle').textContent=s.title;
- let d=s.kind=='notes'?'Выучи натуральные ноты на грифе. Говори названия вслух.':s.kind=='pos'?'Выучи эту зону грифа: ноты, корни, аккордовые тоны.':s.kind=='link'?'Свяжи все позиции в одну карту грифа.':s.kind=='mode'?(SC[s.scale].ch||''):'Свободная игра с использованием всего изученного.';
- d+=` Рекомендуемый темп: ${s.bpm} BPM, время: ${s.min} мин.`;$('lDesc').textContent=d;$('legL').innerHTML=legend;
- const f=()=>{draw($('fbL'),cur,lab,cur.chord);if(dron)startDrone()};
- $('ctl').innerHTML=ctlHTML(cur,s.kind=='jam'||s.kind=='link'||s.kind=='mode');bindCtl(f);f();
- $('bpm').value=s.bpm;$('bpmMax').value=s.bpm+30;
- if(s.drone&&!dron)toggleDrone();
+function bindCtl(fn,full){const g=$;if(full){g('cK').onchange=e=>{cur.key=+e.target.value;fn()};g('cS').onchange=e=>{cur.scale=e.target.value;fn()};g('cP').onchange=e=>{cur.pos=+e.target.value;fn()}}
+ g('cL').onchange=e=>{lab=e.target.value;fn()};g('cC').onchange=e=>{cur.chord=e.target.checked;fn()};g('cL').value=lab}
+const hlM=()=>T&&T.type=='seq'&&T.run&&T.idx<T.seq.length?T.seq[T.idx]:null;
+const redraw=()=>{draw($('fbL'),cur,lab,cur.chord,hlM())};
+function seqFor(s){const cs=cells(s).filter(c=>c.w0);let ms=[...new Set(cs.map(c=>c.m))].sort((a,b)=>a-b);
+ if(s.pos<0){const r=ms.find(m=>((m-s.key)%12+12)%12==0&&m>=40);ms=ms.filter(m=>m>=r&&m<=r+12)}
+ return ms.length>12?ms:ms.concat(ms.slice(0,-1).reverse())}
+function mkTest(s){if(s.kind=='quiz')return {type:'quiz',goal:6,ok:0,qt:s.qt};
+ if(s.kind=='jam')return {type:'jam',goal:30,ok:0,total:0};
+ if(s.kind=='notes')return {type:'name',goal:8,ok:0,target:NAT[Math.floor(Math.random()*7)]};
+ return {type:'seq',seq:seqFor(s),idx:0}}
+function renderLesson(){const i=Math.min(ST.cur||0,S.length-1),s=S[i];cur=Object.assign({},s);T=mkTest(s);T.run=false;
+ $('lStage').textContent=STG[s.stage]+' · шаг '+(i+1)+' из '+S.length;$('lTitle').textContent=s.title;
+ const d={notes:'Выучи натуральные ноты. В проверке приложение называет ноту, а вы находите её на грифе.',pos:'Выучи эту зону грифа: ноты, корни, аккордовые тоны.',link:'Свяжи все позиции в одну карту грифа.',circ:'Найди тональность в квинтовом круге и сыграй её гамму.',quiz:'Проверь знание круга квинт.',mode:SC[s.scale].ch||'',jam:'Импровизируй в гамме: каждая нота проверяется на принадлежность к ней.'}[s.kind];
+ $('lDesc').textContent=d+' Темп: '+s.bpm+' BPM, время: '+s.min+' мин.';$('legL').innerHTML=legend;
+ $('circCard').classList.toggle('hide',!s.circle);if(s.circle)drawCirc(CIRC.findIndex(c=>(CIRC.indexOf(c)*7)%12==s.key),true);
+ $('fbCard').classList.toggle('hide',s.kind=='quiz');
+ $('ctl').innerHTML=ctlHTML(cur,false);bindCtl(redraw,false);redraw();M.bpm=s.bpm;updM();
+ if(s.drone&&!dron)toggleDrone();else if(dron)startDrone();
+ $('man').checked=!!ST.man[s.id];$('man').onchange=e=>{ST.man[s.id]=e.target.checked;save();upd()};
  const ts=TASKS[s.kind],st=ST.chk[s.id]=ST.chk[s.id]||[];
- $('chk').innerHTML=ts.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${t}</span></label>`).join('');
+ $('chk').innerHTML=ts.map((t,k)=>`<label class="chk"><input type="checkbox" data-i="${k}" ${st[k]?'checked':''}><span>${t}</span></label>`).join('');
  $('chk').querySelectorAll('input').forEach(x=>x.onchange=()=>{st[+x.dataset.i]=x.checked;save();upd()});
- const upd=()=>{const ok=ts.every((_,i)=>st[i]);$('doneBtn').disabled=!ok;$('doneNote').textContent=ST.done[s.id]?'Шаг уже пройден':ok?'':'Отметь все задачи'};upd();
- $('doneBtn').onclick=()=>{ST.done[s.id]=true;if(ST.cur<S.length-1)ST.cur++;save();show(ST.cur<S.length&&S[ST.cur]?'lesson':'path')}}
-function renderFree(){cur=cur&&cur.free?cur:{free:1,key:9,scale:'pmin',pos:-1,str:null,chord:false};
- $('legF').innerHTML=legend;const f=()=>{draw($('fbF'),cur,lab,cur.chord);if(dron)startDrone()};$('ctlF').innerHTML=ctlHTML(cur,true);
- bindCtl(f);f()}
+ upd=()=>{const ok=ts.every((_,k)=>st[k]),ps=ST.pass[s.id]||ST.man[s.id];$('doneBtn').disabled=!(ok&&ps);
+  $('doneNote').textContent=ST.done[s.id]?'Шаг уже пройден':!ps?'Нужно пройти проверку':!ok?'Отметьте все задачи':''};upd();
+ $('doneBtn').onclick=()=>{ST.done[s.id]=true;ST.cur=Math.min(i+1,S.length-1);save();if(i+1<S.length)show('lesson');else show('path')};
+ $('tgt').textContent='';$('prog').textContent='';$('quizBox').innerHTML='';setV('Нажмите «Начать проверку»','');
+ if(ST.pass[s.id])setV('✓ Проверка уже пройдена','ok');
+ $('tstBtn').textContent=s.kind=='quiz'?'Начать тест':'Начать проверку';$('tstBtn').disabled=false}
+const nmOf=pc=>names(cur.key,cur.scale)[((pc%12)+12)%12];
+function setV(t,c){$('verd').textContent=t;$('verd').className='verd '+c}
+function progUI(){if(!T)return;if(T.type=='seq')$('prog').textContent='Нота '+Math.min(T.idx+1,T.seq.length)+' из '+T.seq.length;
+ else if(T.type=='name'||T.type=='quiz')$('prog').textContent='Верных: '+T.ok+' из '+T.goal+(T.type=='quiz'?' подряд':'');
+ else $('prog').textContent='В гамме: '+T.ok+' из '+T.goal+' · всего нот: '+T.total+(T.total?' · точность '+Math.round(T.ok/T.total*100)+'%':'')+' (нужно 80%)'}
+function tgtUI(){if(!T||!T.run){$('tgt').textContent='';return}
+ if(T.type=='name')$('tgt').textContent='Сыграй: '+nmOf(T.target);else if(T.type=='seq')$('tgt').textContent=T.idx<T.seq.length?nmOf(T.seq[T.idx]):'';else if(T.type=='jam')$('tgt').textContent=SC[cur.scale].n+' '+nmOf(cur.key);else $('tgt').textContent=''}
+function passed(){T.run=false;ST.pass[cur.id]=true;save();setV('✓ Проверка пройдена!','ok');$('tgt').textContent='';$('tstBtn').textContent='Повторить';redraw();upd()}
+$('tstBtn').onclick=()=>{if(!cur||!cur.id)return;const s=S.find(x=>x.id==cur.id);T=mkTest(s);T.run=true;progUI();
+ if(T.type=='quiz'){quiz();return}
+ if(!mic){setV('Сначала включите микрофон','bad');T.run=false;return}
+ setV('Играйте…','');tgtUI();redraw()};
+function judge(m){if(!T||!T.run||T.type=='quiz')return;const pc=((m%12)+12)%12;let ok;
+ if(T.type=='name')ok=pc==T.target;else if(T.type=='seq')ok=pc==((T.seq[T.idx]%12)+12)%12;else ok=cur.scale&&SC[cur.scale].iv.includes(((pc-cur.key)%12+12)%12);
+ const played=nmOf(pc);
+ if(T.type=='jam'){T.total++;if(ok)T.ok++;setV(ok?'✓ В гамме: '+played:'✗ Вне гаммы: '+played,ok?'ok':'bad');progUI();if(T.ok>=T.goal&&T.ok/T.total>=.8)passed();return}
+ if(ok){setV('✓ Верно: '+played,'ok');if(T.type=='name'){T.ok++;let n;do{n=NAT[Math.floor(Math.random()*7)]}while(n==T.target);T.target=n;if(T.ok>=T.goal){passed();return}}
+  else{T.idx++;if(T.idx>=T.seq.length){passed();return}}}
+ else setV('✗ Неверно: вы сыграли '+played,'bad');progUI();tgtUI();redraw()}
+function quiz(){const q=T.qt,i=Math.floor(Math.random()*12),C=CIRC[i];let Q,A,pool;
+ if(q=='next'){Q='Какая тональность следует за '+C[0]+' по кругу квинт (вверх по часовой)?';A=CIRC[(i+1)%12][0];pool=CIRC.map(c=>c[0])}
+ else if(q=='sig'){Q='Сколько знаков в тональности '+C[0]+' мажор?';A=sigTxt(C[2]);pool=CIRC.map(c=>sigTxt(c[2]))}
+ else{Q='Параллельный минор для '+C[0]+' мажор?';A=C[1];pool=CIRC.map(c=>c[1])}
+ const o=[A];[...new Set(pool)].sort(()=>Math.random()-.5).forEach(x=>{if(o.length<4&&!o.includes(x))o.push(x)});o.sort(()=>Math.random()-.5);
+ $('tgt').style.fontSize='24px';$('tgt').textContent=Q;$('quizBox').innerHTML='<div class="qb">'+o.map(x=>`<button>${x}</button>`).join('')+'</div>';
+ $('quizBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.textContent==A){T.ok++;setV('✓ Верно','ok')}else{T.ok=0;setV('✗ Неверно, правильно: '+A,'bad')}progUI();
+  if(T.ok>=T.goal){T.run=false;$('quizBox').innerHTML='';$('tgt').textContent='';passed()}else quiz()});progUI()}
+function renderFree(){cur=cur&&cur.free?cur:{free:1,key:9,scale:'pmin',pos:-1,str:null,chord:false};T=null;
+ $('legF').innerHTML=legend;const f=()=>draw($('fbF'),cur,lab,cur.chord,null);$('ctlF').innerHTML=ctlHTML(cur,true);bindCtl(f,true);f()}
 function renderStats(){const m=ST.mins,t=today();let streak=0,d=new Date();if(!m[t])d.setDate(d.getDate()-1);
  while(m[d.toISOString().slice(0,10)]>0){streak++;d.setDate(d.getDate()-1)}
- const tot=Object.values(m).reduce((a,b)=>a+b,0);let days='';for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const v=m[x.toISOString().slice(0,10)]||0;days+=`<div title="${v} мин" style="height:${Math.min(100,v*3)}%"></div>`}
- let st='';STG.forEach((n,i)=>{const a=S.filter(x=>x.stage==i),dn=a.filter(x=>ST.done[x.id]).length;st+=`<p>${n}: ${dn}/${a.length}<div class="bar"><i style="width:${dn/a.length*100}%"></i></div></p>`});
+ const tot=Object.values(m).reduce((a,b)=>a+b,0);let days='';for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const v=m[x.toISOString().slice(0,10)]||0;days+=`<div title="${Math.round(v)} мин" style="height:${Math.min(100,v*3)}%"></div>`}
+ let st='';STG.forEach((n,i)=>{const a=S.filter(x=>x.stage==i),dn=a.filter(x=>ST.done[x.id]).length;st+=`<p>${n}: ${dn}/${a.length}</p><div class="bar"><i style="width:${dn/a.length*100}%"></i></div>`});
  $('stats').innerHTML=`<div class="card row"><div><div class="big">${Math.round(m[t]||0)}</div><div class="mut">мин сегодня</div></div><div><div class="big">${streak}</div><div class="mut">дней подряд</div></div><div><div class="big">${Math.round(tot)}</div><div class="mut">минут всего</div></div></div>
- <div class="card"><h3>Последние 14 дней</h3><div class="days">${days}</div></div><div class="card"><h3>Этапы</h3>${st}<p class="mut">Лучший результат проверки нот: ${ST.best||0} подряд</p><button onclick="if(confirm('Сбросить весь прогресс?')){localStorage.removeItem('gt');location.reload()}">Сбросить прогресс</button></div>`}
+ <div class="card"><h3>14 дней</h3><div class="days">${days}</div></div><div class="card"><h3>Этапы</h3>${st}<br><button onclick="if(confirm('Сбросить весь прогресс?')){localStorage.removeItem('gt2');location.reload()}">Сбросить прогресс</button></div>`}
 let tmr=null,sec=0;
-$('tBtn').onclick=()=>{if(tmr){clearInterval(tmr);tmr=null;$('tBtn').textContent='Старт занятия';$('tBtn').classList.add('pri');return}
+$('tBtn').onclick=()=>{if(tmr){clearInterval(tmr);tmr=null;$('tBtn').textContent='Старт';save();return}
  $('tBtn').textContent='Стоп';sec=0;tmr=setInterval(()=>{sec++;$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');ST.mins[today()]=(ST.mins[today()]||0)+1/60;if(sec%10==0)save()},1000)};
 let ctx=null;const AC=()=>ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
-let mOn=false,nextT=0,beat=0,bars=0,mt=null;
-function click(t,acc){const c=AC(),o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
-function beatsUI(){$('beats').innerHTML=[0,1,2,3].map(i=>`<span class="beat" id="b${i}"></span> `).join('')}beatsUI();
-$('mBtn').onclick=()=>{const c=AC();c.resume();mOn=!mOn;$('mBtn').classList.toggle('on',mOn);if(!mOn){clearInterval(mt);return}
- nextT=c.currentTime+.1;beat=0;bars=0;mt=setInterval(()=>{while(nextT<c.currentTime+.12){const b=beat,bp=+$('bpm').value||60;click(nextT,b==0);
-  setTimeout(()=>{for(let i=0;i<4;i++)$('b'+i).classList.toggle('hit',i==b)},Math.max(0,(nextT-c.currentTime)*1000));
-  nextT+=60/bp;beat=(beat+1)%4;if(beat==0){bars++;if($('auto').checked&&bars%8==0&&bp<+$('bpmMax').value)$('bpm').value=bp+2}}},25)};
+const M={bpm:60,beats:4,sub:1,snd:'click',vol:.8,on:false};let mt=null,nextT=0,tick=0,bars=0;
+const tempoName=b=>b<40?'Grave':b<60?'Largo':b<66?'Larghetto':b<76?'Adagio':b<108?'Andante':b<120?'Moderato':b<156?'Allegro':b<176?'Vivace':'Presto';
+function leds(){$('mLeds').innerHTML=Array.from({length:M.beats},(_,i)=>`<span class="led ${i==0?'acc':''}" id="l${i}"></span>`).join('')}
+function updM(){M.bpm=Math.max(30,Math.min(250,Math.round(M.bpm)));$('mBpm').textContent=M.bpm;$('mName').textContent=tempoName(M.bpm);$('mDial').value=M.bpm;$('miniBpm').textContent=M.bpm;
+ $('mSig').textContent=M.beats>=6?M.beats+'/8':M.beats+'/4';$('mGo').textContent=M.on?'STOP':'START';$('mini').textContent=M.on?'■':'▶';$('mGo').classList.toggle('on',M.on)}
+function clk(t,acc,sub){const c=AC(),o=c.createOscillator(),g=c.createGain(),v=M.vol*(sub?.45:1);let f=acc?1500:1000,ty='square',len=.05;
+ if(M.snd=='wood'){ty='triangle';f=acc?900:650;len=.07}else if(M.snd=='beep'){ty='sine';f=acc?1760:1320;len=.09}else if(M.snd=='bell'){ty='sine';f=acc?1568:1175;len=.25}
+ o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v*.5,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.02)}
+function mStart(){const c=AC();c.resume();M.on=true;nextT=c.currentTime+.08;tick=0;bars=0;leds();
+ mt=setInterval(()=>{while(nextT<c.currentTime+.12){const b=Math.floor(tick/M.sub)%M.beats,sb=tick%M.sub;clk(nextT,b==0&&sb==0,sb>0);
+  if(sb==0)setTimeout(()=>{for(let i=0;i<M.beats;i++){const e=$('l'+i);if(e)e.classList.toggle('hit',i==b)}},Math.max(0,(nextT-c.currentTime)*1000));
+  nextT+=60/M.bpm/M.sub;tick++;if(tick%(M.sub*M.beats)==0){bars++;if($('auto').checked&&bars%(+$('aBars').value||8)==0&&M.bpm<+$('bpmMax').value){M.bpm=Math.min(+$('bpmMax').value,M.bpm+(+$('aStep').value||2));updM()}}}},25);updM()}
+function mStop(){M.on=false;clearInterval(mt);document.querySelectorAll('.led').forEach(e=>e.classList.remove('hit'));updM()}
+const mTog=()=>M.on?mStop():mStart();
+$('mGo').onclick=mTog;$('mini').onclick=mTog;
+document.querySelectorAll('.kb button').forEach(b=>b.onclick=()=>{M.bpm+=+b.dataset.d;updM()});
+$('mMinus').onclick=()=>{M.bpm-=1;updM()};$('mPlus').onclick=()=>{M.bpm+=1;updM()};
+$('mDial').oninput=e=>{M.bpm=+e.target.value;updM()};
+$('mSigSel').onchange=e=>{M.beats=+e.target.value;tick=0;leds();updM()};$('mSub').onchange=e=>{M.sub=+e.target.value;tick=0};
+$('mSnd').onchange=e=>M.snd=e.target.value;$('mVol').oninput=e=>M.vol=+e.target.value;
+let taps=[];$('tap').onclick=()=>{const n=Date.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>1){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);M.bpm=60000/d;updM()}};
+$('toneSel').innerHTML=SH.map((n,i)=>`<option value="${i}" ${i==9?'selected':''}>${n}4</option>`).join('');
+let tone=null;$('toneBtn').onclick=()=>{if(tone){tone.stop();tone=null;$('toneBtn').textContent='Играть тон';return}const c=AC();c.resume();const o=c.createOscillator(),g=c.createGain();
+ o.frequency.value=440*Math.pow(2,(60+ +$('toneSel').value-69)/12);g.gain.value=.2;o.connect(g).connect(c.destination);o.start();tone=o;$('toneBtn').textContent='Остановить'};
 let dron=null;
-function stopDrone(){if(dron){dron.forEach(o=>{try{o.stop()}catch(e){}});}dron=null}
-function startDrone(){const c=AC();c.resume();const was=dron;if(was)was.forEach(o=>{try{o.stop()}catch(e){}});const root=(cur&&cur.key!=null?cur.key:0),f=440*Math.pow(2,(36+root-69)/12);
- const g=c.createGain();g.gain.value=.12;g.connect(c.destination);dron=[];[[f,'triangle'],[f*1.5,'sine'],[f*2,'sine']].forEach((a,i)=>{const o=c.createOscillator(),gg=c.createGain();o.type=a[1];o.frequency.value=a[0];gg.gain.value=i?.4:1;o.connect(gg).connect(g);o.start();dron.push(o)})}
-function toggleDrone(){if(dron){stopDrone();$('dBtn').classList.remove('on')}else{startDrone();$('dBtn').classList.add('on')}}
+function stopDrone(){if(dron){dron.forEach(o=>{try{o.stop()}catch(e){}})}dron=null}
+function startDrone(){const c=AC();c.resume();stopDrone();const f=440*Math.pow(2,(36+(cur?cur.key:0)-69)/12),g=c.createGain();g.gain.value=.12;g.connect(c.destination);
+ dron=[[f,'triangle',1],[f*1.5,'sine',.4],[f*2,'sine',.4]].map(a=>{const o=c.createOscillator(),gg=c.createGain();o.type=a[1];o.frequency.value=a[0];gg.gain.value=a[2];o.connect(gg).connect(g);o.start();return o});$('dBtn').classList.add('on')}
+function toggleDrone(){if(dron){stopDrone();$('dBtn').classList.remove('on')}else startDrone()}
 $('dBtn').onclick=toggleDrone;
-let an=null,mic=false,pt=null,target=null,streak=0,hold=0,lastPc=-1,cool=0,quizOn=false;
-function acf(buf,sr){let n=buf.length,r=0;for(let i=0;i<n;i++)r+=buf[i]*buf[i];if(Math.sqrt(r/n)<.012)return -1;
- let r1=0,r2=n-1;for(let i=0;i<n/2;i++)if(Math.abs(buf[i])<.2){r1=i;break}for(let i=1;i<n/2;i++)if(Math.abs(buf[n-i])<.2){r2=n-i;break}
- buf=buf.slice(r1,r2);n=buf.length;if(n<200)return -1;const c=new Float32Array(n);for(let i=0;i<n;i++)for(let j=0;j<n-i;j++)c[i]+=buf[j]*buf[j+i];
- let d=0;while(d<n-2&&c[d]>c[d+1])d++;let mv=-1,mp=-1;for(let i=d;i<n;i++)if(c[i]>mv){mv=c[i];mp=i}
- if(mp<1||mp>=n-1)return -1;let T=mp;const x1=c[T-1],x2=c[T],x3=c[T+1],a=(x1+x3-2*x2)/2,b=(x3-x1)/2;if(a)T=T-b/(2*a);return sr/T}
-$('micBtn').onclick=async()=>{if(mic){mic=false;clearInterval(pt);$('micBtn').classList.remove('on');$('qBtn').disabled=true;$('det').textContent='—';return}
+function yin(b,sr){const W=2048,TM=1100;let r=0;for(let i=0;i<W;i++)r+=b[i]*b[i];if(Math.sqrt(r/W)<.01)return -1;
+ const d=new Float32Array(TM);for(let t=1;t<TM;t++){let s=0;for(let j=0;j<W;j++){const x=b[j]-b[j+t];s+=x*x}d[t]=s}
+ let run=0;for(let t=1;t<TM;t++){run+=d[t];d[t]=d[t]*t/run}
+ let t=Math.max(2,Math.floor(sr/1400));for(;t<TM-1;t++){if(d[t]<.15){while(t+1<TM-1&&d[t+1]<d[t])t++;const a=d[t-1],c=d[t],e=d[t+1],den=a+e-2*c;return sr/(den?t+(a-e)/(2*den):t)}}return -1}
+let mic=false,an=null,pt=null,last=-1,cnt=0,armed=true,quiet=0,lastPc=-1;
+$('micBtn').onclick=async()=>{if(mic){mic=false;clearInterval(pt);$('micBtn').textContent='Включить микрофон';$('micBtn').classList.remove('on');$('det').textContent='микрофон выключен';return}
  try{const c=AC();await c.resume();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
- const src=c.createMediaStreamSource(s);an=c.createAnalyser();an.fftSize=4096;src.connect(an);mic=true;$('micBtn').classList.add('on');$('qBtn').disabled=false;
- const buf=new Float32Array(an.fftSize);pt=setInterval(()=>{an.getFloatTimeDomainData(buf);const f=acf(buf,c.sampleRate);
-  if(f<60||f>1400){$('det').textContent='—';hold=0;return}const m=12*Math.log2(f/440)+69,r=Math.round(m),cents=Math.round((m-r)*100),pc=((r%12)+12)%12;
-  const nm=cur?names(cur.key,cur.scale):SH;$('det').textContent=nm[pc]+' '+Math.floor(r/12-1)+'  '+(cents>0?'+':'')+cents+' ц  ('+Math.round(f)+' Гц)';
-  if(quizOn&&target!==null){if(Date.now()<cool)return;if(pc==lastPc)hold++;else{hold=1;lastPc=pc}
-   if(hold>=3){if(pc==target){streak++;if(streak>(ST.best||0)){ST.best=streak;save()}$('quiz').textContent='✓ Верно! Подряд: '+streak;cool=Date.now()+900;setTimeout(nextQ,900)}
-    else if(hold==3){streak=0;$('quiz').textContent='✗ Это '+nm[pc]+'. Нужна '+nm[target]+'. Подряд: 0'}}}},90)}catch(e){alert('Нет доступа к микрофону: '+e.message+'. Откройте страницу через localhost или https.')}};
-function nextQ(){if(!cur)return;const cs=cells(cur).filter(c=>c.w);if(!cs.length)return;const c=cs[Math.floor(Math.random()*cs.length)];target=c.pc;hold=0;lastPc=-1;
- const nm=names(cur.key,cur.scale);$('quiz').innerHTML=`Сыграй ноту: <b style="color:#ffd166;font-size:22px">${nm[target]}</b> &nbsp;(Подряд: ${streak})`}
-$('qBtn').onclick=()=>{quizOn=!quizOn;$('qBtn').classList.toggle('on',quizOn);if(quizOn){streak=0;nextQ()}else{target=null;$('quiz').textContent=''}};
-renderPath();
+ const src=c.createMediaStreamSource(s);an=c.createAnalyser();an.fftSize=4096;src.connect(an);mic=true;$('micBtn').textContent='Выключить микрофон';$('micBtn').classList.add('on');
+ const buf=new Float32Array(4096);pt=setInterval(()=>{an.getFloatTimeDomainData(buf);const f=yin(buf,c.sampleRate);
+  if(f<0){quiet++;cnt=0;if(quiet>=2){armed=true;last=-1;lastPc=-1}$('det').textContent='слушаю…';$('cm').style.left='50%';return}
+  quiet=0;const mf=12*Math.log2(f/440)+69,m=Math.round(mf),cents=Math.round((mf-m)*100),pc=((m%12)+12)%12;
+  $('det').textContent=(cur?nmOf(pc):SH[pc])+Math.floor(m/12-1)+' '+(cents>0?'+':'')+cents+' ц';$('cm').style.left=(50+cents)+'%';
+  if(m==last)cnt++;else{last=m;cnt=1;if(pc!=lastPc)armed=true}
+  if(cnt>=3&&armed){armed=false;lastPc=pc;if(tabNow=='lesson')judge(m)}},90)}
+ catch(e){alert('Нет доступа к микрофону: '+e.message+'. Откройте страницу по https и разрешите микрофон.')}};
+leds();updM();renderPath();
 </script></body></html>
