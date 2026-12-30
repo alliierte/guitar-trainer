@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000">
 <title>Гриф-тренер</title>
 <style>
-:root{--bg:#0f1117;--card:#1a1d27;--line:#2c3040;--tx:#e8eaf0;--mut:#8b90a3;--acc:#4cc9f0;--ok:#5be37d;--bad:#ff5a5f}
+:root{--bg:#050505;--card:#111111;--line:#2a2a2a;--tx:#f2f2f2;--mut:#8a8a8a;--acc:#ffd400;--ok:#5be37d;--bad:#ff5a5f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
-header{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0b0d12;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#000000;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 header button{flex:1 0 auto;padding:10px 12px;font-size:14px;white-space:nowrap}
 button,select,input{font:inherit}
-button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
-button.on,button.pri{background:var(--acc);color:#001018;border-color:var(--acc);font-weight:600}
+button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button.on,button.pri{background:var(--acc);color:#000000;border-color:var(--acc);font-weight:600}
 button:disabled{opacity:.4;cursor:not-allowed}
 select,input[type=number]{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px}
 main{max-width:1000px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .mut{color:var(--mut)}h2,h3{margin:.2em 0}
 .fb{width:100%;overflow-x:auto}.fb svg{min-width:760px;width:100%;height:auto}
 .stage{margin:16px 0 6px;color:var(--acc);font-weight:700}
-.step{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:#141722}
+.step{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:4px;margin-bottom:6px;cursor:pointer;background:#101010}
 .step.next{border-color:var(--acc)}.step.done .t{color:var(--ok)}.step.lock{opacity:.4}
 .badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;flex:none}
 .step.done .badge{background:var(--ok);color:#00220a}
@@ -31,28 +31,43 @@ main{max-width:1000px;margin:0 auto;padding:12px}
 .leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .hide{display:none}
 .tgt{font-size:56px;font-weight:800;text-align:center;line-height:1.1;min-height:62px}
-.verd{font-size:26px;font-weight:700;text-align:center;padding:12px;border-radius:12px;background:#141722;min-height:54px}
+.verd{font-size:26px;font-weight:700;text-align:center;padding:12px;border-radius:4px;background:#101010;min-height:54px}
 .verd.ok{background:#12351f;color:var(--ok)}.verd.bad{background:#3a1519;color:var(--bad)}
 .meter{height:10px;background:var(--line);border-radius:6px;position:relative;margin:8px 0}.meter i{position:absolute;top:-3px;width:4px;height:16px;background:var(--acc);border-radius:2px;left:50%}
 .qb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.qb button{padding:14px}
-.korg{background:linear-gradient(#2b2f3a,#1b1e26);border:2px solid #3a3f4d;border-radius:20px;padding:16px}
-.lcd{background:#b9d3a8;color:#1d2a16;border-radius:10px;padding:10px 16px;box-shadow:inset 0 3px 8px #0006;font-family:ui-monospace,Menlo,monospace}
+.korg{background:linear-gradient(#161616,#0c0c0c);border:2px solid #2a2a2a;border-radius:4px;padding:16px}
+.lcd{background:#ffd400;color:#000000;border-radius:4px;padding:10px 16px;box-shadow:inset 0 3px 8px #0006;font-family:ui-monospace,Menlo,monospace}
 .lcdTop{display:flex;justify-content:space-between;font-weight:700}.lcdBpm{font-size:92px;font-weight:800;text-align:center;line-height:1}
-.leds{display:flex;gap:8px;justify-content:center;margin-top:6px}.led{width:18px;height:18px;border-radius:50%;background:#7e9a6e;border:2px solid #3b4a33}.led.hit{background:#e5322d;border-color:#7a1411}.led.acc.hit{background:#ff9d00}
+.leds{display:flex;gap:8px;justify-content:center;margin-top:6px}.led{width:18px;height:18px;border-radius:50%;background:#8a7300;border:2px solid #5c4b00}.led.hit{background:#e5322d;border-color:#7a1411}.led.acc.hit{background:#ff9d00}
 .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kb button{padding:14px 0;font-size:18px;font-weight:700}
 #mDial{width:100%;accent-color:var(--acc);height:36px}
 .go{flex:1;font-size:22px;padding:16px}
 .tstr{display:flex;gap:6px;margin:12px 0}.tstr button{flex:1;padding:10px 2px;line-height:1.2}.tstr button.sel{border-color:var(--acc)}.tstr button.ok{background:#12351f;border-color:var(--ok)}
 .tnote{font-size:84px;font-weight:800;text-align:center;line-height:1;min-height:84px}.tnote.ok{color:var(--ok)}
 .kg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.kg button{padding:12px 0;font-weight:700}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.bars div{background:#141722;border:1px solid var(--line);border-radius:8px;padding:12px 4px;text-align:center;font-weight:700;font-size:17px}.bars div.cur{background:var(--acc);color:#001018}
-.cb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}.cb div{background:#141722;border:1px solid var(--line);border-radius:8px;padding:8px 2px;text-align:center}.cb div.hl{border-color:#ffd166}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.bars div{background:#101010;border:1px solid var(--line);border-radius:8px;padding:12px 4px;text-align:center;font-weight:700;font-size:17px}.bars div.cur{background:var(--acc);color:#000000}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.08em}
+.hero{border:1px solid var(--line);margin-bottom:12px;background:#000}.hero svg{display:block;width:100%;height:auto}
+.ht{padding:16px 18px 18px;border-top:1px solid var(--line)}.ht .k{color:var(--acc);font-size:12px;letter-spacing:.3em}
+.ht h1{margin:.15em 0;font-size:clamp(30px,8vw,56px);line-height:1;font-weight:800}.ht h1 span{color:var(--acc);margin:0 .12em}
+.ht p{margin:.2em 0 12px;color:var(--mut)}.hp{display:flex;align-items:center;gap:12px}.hp .bar{flex:1;height:4px}.hp span{color:var(--acc);font-size:13px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:#0a0a0a;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:170px;transition:.15s}
+.tile:hover,.tile:active{border-color:var(--acc);background:#14120a}.tile .n{color:var(--acc);font-size:12px;letter-spacing:.2em;margin-top:auto}
+.tile b{text-transform:uppercase;letter-spacing:.1em;font-size:16px}.tile span{color:var(--mut);font-size:13px;line-height:1.35}
+@keyframes sin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main>section:not(.hide){animation:sin .38s cubic-bezier(.2,.7,.2,1)}
+.tile{animation:sin .5s cubic-bezier(.2,.7,.2,1) both}.tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}.tile:nth-child(6){animation-delay:.25s}.tile:nth-child(7){animation-delay:.3s}.tile:nth-child(8){animation-delay:.35s}
+button,.tile{transition:background .2s,color .2s,border-color .2s,transform .15s}.tile:active,button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}.cb div{background:#101010;border:1px solid var(--line);border-radius:8px;padding:8px 2px;text-align:center}.cb div.hl{border-color:#ffd400}
 </style></head><body>
 <header>
-<button data-tab="path" class="on">Путь</button><button data-tab="lesson">Занятие</button><button data-tab="metro">Метроном</button><button data-tab="tuner">Тюнер</button><button data-tab="circle">Круг квинт</button><button data-tab="back">Бэкинг</button><button data-tab="free">Гриф</button><button data-tab="stats">Итоги</button>
+<button data-tab="home" class="on">Меню</button><button data-tab="path">Путь</button><button data-tab="lesson">Занятие</button><button data-tab="metro">Метроном</button><button data-tab="tuner">Тюнер</button><button data-tab="circle">Круг квинт</button><button data-tab="back">Бэкинг</button><button data-tab="free">Гриф</button><button data-tab="stats">Итоги</button>
 </header>
 <main>
-<section id="path"></section>
+<section id="home"></section>
+<section id="path" class="hide"></section>
 <section id="lesson" class="hide">
  <div class="card"><div class="row"><div style="flex:1"><div class="mut" id="lStage"></div><h2 id="lTitle"></h2><div id="lDesc" class="mut"></div></div>
  <div style="text-align:right"><div class="big" id="timer">00:00</div><button id="tBtn" class="pri" style="margin-top:6px">Старт</button></div></div></div>
@@ -83,10 +98,10 @@ main{max-width:1000px;margin:0 auto;padding:12px}
 <section id="tuner" class="hide"><div class="card">
  <div class="row"><select id="tuSel"></select><label>A4 <input type="number" id="tuA" value="440" min="415" max="466" style="width:70px"> Гц</label><button id="tuMic" class="pri">Включить микрофон</button><button id="tuAuto" class="on">Авто</button></div>
  <div class="tstr" id="tuStr"></div>
- <div style="text-align:center"><svg viewBox="0 0 300 170" style="max-width:400px;width:100%"><path d="M54.7 95 A110 110 0 0 1 245.3 95" fill="none" stroke="#2c3040" stroke-width="12"/><path d="M143.1 40.2 A110 110 0 0 1 156.9 40.2" fill="none" stroke="#5be37d" stroke-width="12"/>
- <g stroke="#8b90a3" stroke-width="2"><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-60 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(60 150 150)"/></g>
- <line x1="150" y1="150" x2="150" y2="46" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" id="needle" transform="rotate(0 150 150)"/><circle cx="150" cy="150" r="8" fill="#4cc9f0"/>
- <text x="40" y="115" fill="#8b90a3" font-size="12">−50</text><text x="244" y="115" fill="#8b90a3" font-size="12">+50</text><text x="140" y="22" fill="#8b90a3" font-size="12">0</text></svg></div>
+ <div style="text-align:center"><svg viewBox="0 0 300 170" style="max-width:400px;width:100%"><path d="M54.7 95 A110 110 0 0 1 245.3 95" fill="none" stroke="#2a2a2a" stroke-width="12"/><path d="M143.1 40.2 A110 110 0 0 1 156.9 40.2" fill="none" stroke="#5be37d" stroke-width="12"/>
+ <g stroke="#8a8a8a" stroke-width="2"><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-60 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(60 150 150)"/></g>
+ <line x1="150" y1="150" x2="150" y2="46" stroke="#ffd400" stroke-width="4" stroke-linecap="round" id="needle" transform="rotate(0 150 150)"/><circle cx="150" cy="150" r="8" fill="#ffd400"/>
+ <text x="40" y="115" fill="#8a8a8a" font-size="12">−50</text><text x="244" y="115" fill="#8a8a8a" font-size="12">+50</text><text x="140" y="22" fill="#8a8a8a" font-size="12">0</text></svg></div>
  <div class="tnote" id="tuNote">—</div><div class="mut" id="tuInfo" style="text-align:center;min-height:22px"></div><div class="verd" id="tuStat">Включите микрофон и сыграйте струну</div>
 </div></section>
 <section id="circle" class="hide"><div class="card"><div id="circBig" style="text-align:center"></div></div><div class="card" id="circInfo"></div></section>
@@ -154,31 +169,31 @@ function cells(c){const sc=SC[c.scale],par=(c.key+sc.par)%12,out=[],wins=[];
   out.push({s,f,pc,d,m:OPEN[s]+f,w:hs||c.pos<0||wins.some(x=>f>=x[0]&&f<=x[1]),w0:c.pos<0||(f>=wins[0][0]&&f<=wins[0][1])})}}return out}
 const X0=50,W=900,xf=f=>X0+W*(1-Math.pow(2,-f/12))/(1-Math.pow(2,-15/12));
 function draw(el,c,lab,chord,hl){const sc=SC[c.scale],nm=names(c.key,c.scale),third=sc.iv.includes(3)?3:4,fifth=sc.iv.includes(7)?7:6;
- let h='<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="200" fill="#12151d" rx="10"/>';
+ let h='<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="200" fill="#0a0a0a" rx="10"/>';
  for(let f=0;f<=15;f++)h+=`<line x1="${xf(f)}" x2="${xf(f)}" y1="30" y2="180" stroke="${f==0?'#ddd':'#555'}" stroke-width="${f==0?5:2}"/>`;
- [3,5,7,9,15].forEach(f=>h+=`<circle cx="${(xf(f-1)+xf(f))/2}" cy="194" r="4" fill="#667"/>`);
- h+=`<circle cx="${(xf(11)+xf(12))/2-8}" cy="194" r="4" fill="#667"/><circle cx="${(xf(11)+xf(12))/2+8}" cy="194" r="4" fill="#667"/>`;
- for(let r=0;r<6;r++)h+=`<line x1="20" x2="${xf(15)}" y1="${30+r*30}" y2="${30+r*30}" stroke="#9aa" stroke-width="${1+(5-r)*.35}"/>`;
+ [3,5,7,9,15].forEach(f=>h+=`<circle cx="${(xf(f-1)+xf(f))/2}" cy="194" r="4" fill="#666666"/>`);
+ h+=`<circle cx="${(xf(11)+xf(12))/2-8}" cy="194" r="4" fill="#666666"/><circle cx="${(xf(11)+xf(12))/2+8}" cy="194" r="4" fill="#666666"/>`;
+ for(let r=0;r<6;r++)h+=`<line x1="20" x2="${xf(15)}" y1="${30+r*30}" y2="${30+r*30}" stroke="#7a7a7a" stroke-width="${1+(5-r)*.35}"/>`;
  cells(c).forEach(n=>{const x=n.f==0?25:(xf(n.f-1)+xf(n.f))/2,y=30+(5-n.s)*30;
-  let col='#4cc9f0';if(n.d==0)col='#ff6b6b';else if(chord&&(n.d==third||n.d==fifth))col='#ffd166';else if(chord)col='#2b7a94';
+  let col='#ffd400';if(n.d==0)col='#ff6b6b';else if(chord&&(n.d==third||n.d==fifth))col='#ffffff';else if(chord)col='#7a6500';
   const t=lab=='name'?nm[n.pc]:lab=='deg'?DEG[n.d]:'';
   if(hl!=null&&n.m==hl&&n.w&&n.w0)h+=`<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>`;
-  h+=`<g opacity="${n.w?1:.1}"><circle cx="${x}" cy="${y}" r="12" fill="${col}"/><text x="${x}" y="${y+4}" font-size="11" font-weight="700" fill="#001018" text-anchor="middle">${t}</text></g>`});
+  h+=`<g opacity="${n.w?1:.1}"><circle cx="${x}" cy="${y}" r="12" fill="${col}"/><text x="${x}" y="${y+4}" font-size="11" font-weight="700" fill="#000000" text-anchor="middle">${t}</text></g>`});
  el.innerHTML=h+'</svg>'}
-const legend='<span><i style="background:#ff6b6b"></i>корень</span><span><i style="background:#ffd166"></i>терция/квинта</span><span><i style="background:#4cc9f0"></i>ноты гаммы</span><span class="mut">белый пунктир = нота для проверки</span>';
+const legend='<span><i style="background:#ff6b6b"></i>корень</span><span><i style="background:#ffffff"></i>терция/квинта</span><span><i style="background:#ffd400"></i>ноты гаммы</span><span class="mut">белый пунктир = нота для проверки</span>';
 const pl=(n,a)=>{n=Math.abs(n);const m=n%10,t=n%100;return n+' '+(m==1&&t!=11?a[0]:(m>=2&&m<=4&&(t<10||t>=20)?a[1]:a[2]))};
 const sigTxt=n=>n==0?'нет знаков':n>0?pl(n,['диез','диеза','диезов']):pl(n,['бемоль','бемоля','бемолей']);
-function drawCirc(i,hi){let h='<svg viewBox="-150 -150 300 300" style="max-width:320px;width:100%"><circle r="128" fill="#12151d" stroke="#2c3040"/><circle r="80" fill="#1a1d27" stroke="#2c3040"/>';
+function drawCirc(i,hi){let h='<svg viewBox="-150 -150 300 300" style="max-width:320px;width:100%"><circle r="128" fill="#0a0a0a" stroke="#2a2a2a"/><circle r="80" fill="#111111" stroke="#2a2a2a"/>';
  CIRC.forEach((c,k)=>{const a=(-90+30*k)*Math.PI/180,x=Math.cos(a),y=Math.sin(a),on=hi&&k==i;
-  h+=`<circle cx="${x*104}" cy="${y*104}" r="19" fill="${on?'#4cc9f0':'#222737'}"/><text x="${x*104}" y="${y*104+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'#001018':'#e8eaf0'}">${c[0]}</text>`;
-  h+=`<text x="${x*58}" y="${y*58+4}" text-anchor="middle" font-size="11" fill="${on?'#4cc9f0':'#8b90a3'}">${c[1]}</text>`});
+  h+=`<circle cx="${x*104}" cy="${y*104}" r="19" fill="${on?'#ffd400':'#1a1a1a'}"/><text x="${x*104}" y="${y*104+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'#000000':'#f2f2f2'}">${c[0]}</text>`;
+  h+=`<text x="${x*58}" y="${y*58+4}" text-anchor="middle" font-size="11" fill="${on?'#ffd400':'#8a8a8a'}">${c[1]}</text>`});
  h+='</svg>';if(hi){const c=CIRC[i],n=c[2];const ord=n>0?['F','C','G','D','A','E','B'].slice(0,n):['B','E','A','D','G','C','F'].slice(0,-n);
   h+=`<div><b>${c[0]} мажор</b> · параллельный минор ${c[1]} · ${sigTxt(n)}${ord.length?': '+ord.join(' '):''}</div>`}$('circ').innerHTML=h}
 let cur=null,lab='name',T=null,tabNow='path',upd=()=>{};
 document.querySelectorAll('header button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function show(t){tabNow=t;document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));
- ['path','lesson','metro','tuner','circle','back','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));if(t!='tuner')stopRef();
- if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();if(t=='metro')updM();if(t=='tuner')renderTuner();if(t=='circle')renderCircle();if(t=='back')renderBack();window.scrollTo(0,0)}
+ ['home','path','lesson','metro','tuner','circle','back','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));if(t!='tuner')stopRef();
+ if(t=='home')renderHome();if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();if(t=='metro')updM();if(t=='tuner')renderTuner();if(t=='circle')renderCircle();if(t=='back')renderBack();window.scrollTo(0,0)}
 function renderPath(){const done=S.filter(s=>ST.done[s.id]).length,nx=nextIdx();
  let h=`<div class="card"><div class="row"><h2 style="flex:1">Пошаговый путь</h2><b>${done} / ${S.length}</b></div><div class="bar"><i style="width:${done/S.length*100}%"></i></div>
  <p class="mut">Следующий шаг открывается после прохождения предыдущего: задачи отмечены и проверка игры через микрофон пройдена.</p>${nx<S.length?`<button class="pri" onclick="openStep(${nx})">Продолжить: ${S[nx].title}</button>`:'<b>Все шаги пройдены!</b>'}</div>`;
@@ -321,7 +336,7 @@ function renderTuner(){$('tuSel').innerHTML=TUNINGS.map((t,i)=>`<option value="$
  $('tuSel').onchange=e=>{TU.tun=+e.target.value;TU.hist=[];TU.ema=null;renderTuStr()};
  $('tuA').onchange=e=>{TU.a4=Math.max(415,Math.min(466,+e.target.value||440))};
  $('tuAuto').onclick=()=>{TU.auto=true;TU.hist=[];TU.ema=null;renderTuStr()};renderTuStr()}
-function setNeedle(c,ok){$('needle').setAttribute('transform','rotate('+(Math.max(-50,Math.min(50,c))*1.2)+' 150 150)');$('needle').setAttribute('stroke',ok?'#5be37d':'#4cc9f0')}
+function setNeedle(c,ok){$('needle').setAttribute('transform','rotate('+(Math.max(-50,Math.min(50,c))*1.2)+' 150 150)');$('needle').setAttribute('stroke',ok?'#5be37d':'#ffd400')}
 const medOf=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 function tunerFrame(f){const T0=TUNINGS[TU.tun][1],nm=tNames();
  if(f<0){TU.q++;if(TU.q>12){$('tuNote').textContent='—';$('tuNote').className='tnote';$('tuInfo').textContent='';setNeedle(0,false);$('tuStat').textContent='Сыграйте струну';$('tuStat').className='verd';TU.hist=[];TU.ema=null;if(TU.cur!=-1){TU.cur=-1;renderTuStr()}}return}
@@ -345,14 +360,14 @@ function circData(){const k=CIRC[CS.i],mn=CS.minor,tn=mn?k[1].slice(0,-1):k[0],i
   return {n:n+(q=='m'?'m':q=='°'?'dim':q=='+'?'aug':''),r:q==''||q=='+'?ROM[d]+(q=='+'?'+':''):ROM[d].toLowerCase()+(q=='°'?'°':'')}});
  return {k,mn,tn,sc,ch}}
 function renderCircle(){const V=(CS.i+1)%12,IV=(CS.i+11)%12;
- let h='<svg viewBox="0 0 360 360" style="max-width:420px;width:100%"><circle cx="180" cy="180" r="174" fill="#12151d" stroke="#2c3040"/><circle cx="180" cy="180" r="118" fill="#1a1d27" stroke="#2c3040"/><circle cx="180" cy="180" r="72" fill="#12151d" stroke="#2c3040"/>';
+ let h='<svg viewBox="0 0 360 360" style="max-width:420px;width:100%"><circle cx="180" cy="180" r="174" fill="#0a0a0a" stroke="#2a2a2a"/><circle cx="180" cy="180" r="118" fill="#111111" stroke="#2a2a2a"/><circle cx="180" cy="180" r="72" fill="#0a0a0a" stroke="#2a2a2a"/>';
  CIRC.forEach((k,j)=>{const a=(-90+30*j)*Math.PI/180,co=Math.cos(a),si=Math.sin(a),sel=j==CS.i,nb=j==V||j==IV;
   [[0,k[0],145,false],[1,k[1],96,true]].forEach(r=>{const on=sel&&r[3]==CS.minor,rel=sel&&r[3]!=CS.minor,amb=nb&&r[3]==CS.minor;
-   const fill=on?'#4cc9f0':amb?'#6b5516':rel?'#1f4455':'#222737';
-   h+=`<g onclick="selCirc(${j},${r[3]})" style="cursor:pointer"><circle cx="${180+co*r[2]}" cy="${180+si*r[2]}" r="${r[3]?20:24}" fill="${fill}"/><text x="${180+co*r[2]}" y="${180+si*r[2]+5}" text-anchor="middle" font-size="${r[3]?13:16}" font-weight="700" fill="${on?'#001018':'#e8eaf0'}">${r[1]}</text></g>`});
+   const fill=on?'#ffd400':amb?'#8a6d00':rel?'#4d4100':'#1a1a1a';
+   h+=`<g onclick="selCirc(${j},${r[3]})" style="cursor:pointer"><circle cx="${180+co*r[2]}" cy="${180+si*r[2]}" r="${r[3]?20:24}" fill="${fill}"/><text x="${180+co*r[2]}" y="${180+si*r[2]+5}" text-anchor="middle" font-size="${r[3]?13:16}" font-weight="700" fill="${on?'#000000':'#f2f2f2'}">${r[1]}</text></g>`});
   });
  const d=circData(),sg=CIRC[CS.i][2];
- h+=`<text x="180" y="176" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eaf0">${d.tn}${d.mn?' m':''}</text><text x="180" y="198" text-anchor="middle" font-size="13" fill="#8b90a3">${sigTxt(sg)}</text></svg>`;
+ h+=`<text x="180" y="176" text-anchor="middle" font-size="22" font-weight="800" fill="#f2f2f2">${d.tn}${d.mn?' m':''}</text><text x="180" y="198" text-anchor="middle" font-size="13" fill="#8a8a8a">${sigTxt(sg)}</text></svg>`;
  $('circBig').innerHTML=h+'<div class="mut">Нажмите на тональность. Жёлтые соседи: IV и V ступени.</div>';
  const ord=sg>0?['F','C','G','D','A','E','B'].slice(0,sg):['B','E','A','D','G','C','F'].slice(0,-sg);
  const dom=d.mn?CIRC[V][1]:CIRC[V][0],sub=d.mn?CIRC[IV][1]:CIRC[IV][0],rel=d.mn?CIRC[CS.i][0]+' мажор':CIRC[CS.i][1]+' (минор)';
@@ -364,47 +379,7 @@ function playScale(){const d=circData(),c=AC();c.resume();const iv=d.mn?[0,2,3,5
  iv.forEach((x,k)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05+k*.42;o.type='triangle';o.frequency.value=440*Math.pow(2,(r+x-69)/12);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.45)})}
 function toFret(){const d=circData();cur={free:1,key:pcOf(d.tn),scale:d.mn?'aeolian':'major',pos:-1,str:null,chord:false};show('free')}
-const B={on:false,key:9,mode:'maj',style:'shuf',bpm:100,step:0,bar:0,nt:0,vd:1,vb:1,vg:1,cyc:false,tm:null,out:null,gtr:null,nb:null};
-const BST={shuf:{n:'Шафл (blues rock)',bpm:100,spb:12,kick:[0,6],snare:[3,9],hat:[0,2,3,5,6,8,9,11],gtr:[0,2,3,5,6,8,9,11],acc:[0,6],gd:1.6,bs:[0,3,6,9],bm:[0,4,7,9],bn:[0,3,7,10],bd:2.6},
-slow:{n:'Медленный блюз 12/8',bpm:62,spb:12,kick:[0,6],snare:[3,9],hat:[0,1,2,3,4,5,6,7,8,9,10,11],gtr:[0,6,9],acc:[0,6],gd:4.5,bs:[0,6,9],bm:[0,7,9],bn:[0,7,10],bd:5},
-rock:{n:'Рок-блюз (прямые восьмые)',bpm:112,spb:8,kick:[0,3,4],snare:[2,6],hat:[0,1,2,3,4,5,6,7],gtr:[0,1,2,3,4,5,6,7],acc:[0,4],gd:.9,bs:[0,1,2,3,4,5,6,7],bm:[0,0,0,12,0,0,0,10],bn:[0,0,0,12,0,0,0,10],bd:.9},
-boog:{n:'Буги-шафл',bpm:128,spb:12,kick:[0,6],snare:[3,9],hat:[0,2,3,5,6,8,9,11],gtr:[0,6],acc:[0,6],gd:3.5,bs:[0,2,3,5,6,8,9,11],bm:[0,4,7,9,10,9,7,4],bn:[0,3,7,8,10,8,7,3],bd:1.7}};
-const FORM={maj:[0,0,0,0,5,5,0,0,7,5,0,7],min:[0,0,0,0,5,5,0,0,8,7,0,7]};
-function bus(){if(!B.out){const c=AC(),o=c.createGain();o.gain.value=+$('bVol').value;const cp=c.createDynamicsCompressor();o.connect(cp);cp.connect(c.destination);B.out=o;
- const ws=c.createWaveShaper(),k=new Float32Array(256);for(let i=0;i<256;i++)k[i]=Math.tanh(3*(i/128-1));ws.curve=k;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const g=c.createGain();g.gain.value=.35;ws.connect(lp);lp.connect(g);g.connect(o);B.gtr=ws;
- const n=c.sampleRate,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;B.nb=b}return B.out}
-function env(c,t,pk,dur,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+(att||.004));g.gain.exponentialRampToValueAtTime(.0001,t+dur);return g}
-function noise(c,t,dur,type,fr,pk){const s=c.createBufferSource();s.buffer=B.nb;const f=c.createBiquadFilter();f.type=type;f.frequency.value=fr;const g=env(c,t,pk,dur);s.connect(f);f.connect(g);g.connect(B.out);s.start(t);s.stop(t+dur+.02)}
-function kick(t){const c=AC(),o=c.createOscillator(),g=env(c,t,.9,.25);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(g);g.connect(B.out);o.start(t);o.stop(t+.3)}
-function snare(t){const c=AC();noise(c,t,.17,'highpass',1200,.45);const o=c.createOscillator(),g=env(c,t,.3,.09);o.type='triangle';o.frequency.value=190;o.connect(g);g.connect(B.out);o.start(t);o.stop(t+.12)}
-function hat(t,v){noise(AC(),t,.05,'highpass',7000,.16*v)}
-function gchord(t,dur,notes,v){const c=AC();notes.forEach(m=>{const o=c.createOscillator(),g=env(c,t,.1*v,Math.max(.06,dur));o.type='sawtooth';o.frequency.value=440*Math.pow(2,(m-69)/12);o.detune.value=(Math.random()-.5)*10;o.connect(g);g.connect(B.gtr);o.start(t);o.stop(t+dur+.05)})}
-function bnote(t,dur,m){const c=AC(),f=440*Math.pow(2,(m-69)/12),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const g=env(c,t,.5,Math.max(.08,dur),.006);lp.connect(g);g.connect(B.out);
- ['sawtooth','sine'].forEach(ty=>{const o=c.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(t);o.stop(t+dur+.05)})}
-const bFlat=()=>[1,3,5,8,10].includes(B.key),bNm=pc=>(bFlat()?FL:SH)[((pc%12)+12)%12];
-const bChords=()=>FORM[B.mode].map(o=>bNm(B.key+o)+(B.mode=='min'&&(o==0||o==5)?'m7':'7'));
-function bTick(){const c=AC();while(B.nt<c.currentTime+.15){const s=BST[B.style],n=s.spb,st=B.step,bar=B.bar,t=B.nt,sd=60/B.bpm/(n/4),off=FORM[B.mode][bar],root=(B.key+off)%12;
- if(B.vd){if(s.kick.includes(st))kick(t);if(s.snare.includes(st)||(bar==11&&st>=n*3/4&&st%2==0))snare(t);if(s.hat.includes(st))hat(t,s.acc.includes(st)?1:.6)}
- if(B.vg&&s.gtr.includes(st)){const r=48+((root-48)%12+12)%12;gchord(t,s.gd*sd,[0,7,10,12].map(x=>r+x),s.acc.includes(st)?1:.55)}
- if(B.vb){const i=s.bs.indexOf(st);if(i>=0){const r=28+((root-28)%12+12)%12;bnote(t,s.bd*sd,r+(B.mode=='maj'?s.bm:s.bn)[i])}}
- if(st==0){const bb=bar;setTimeout(()=>hiBar(bb),Math.max(0,(t-c.currentTime)*1000))}
- B.nt+=sd;B.step++;if(B.step>=n){B.step=0;B.bar=(bar+1)%12;if(B.bar==0&&B.cyc){B.key=(B.key+7)%12;setTimeout(renderBack,Math.max(0,(B.nt-c.currentTime)*1000))}}}}
-function hiBar(i){document.querySelectorAll('#bBars div').forEach((d,k)=>d.classList.toggle('cur',B.on&&k==i))}
-function bPlay(){const c=AC();c.resume();bus();B.on=true;B.step=0;B.bar=0;B.nt=c.currentTime+.1;B.tm=setInterval(bTick,25);$('bGo').textContent='■ СТОП';$('bGo').classList.remove('pri')}
-function bStop(){B.on=false;clearInterval(B.tm);hiBar(-1);$('bGo').textContent='▶ ИГРАТЬ';$('bGo').classList.add('pri')}
-function bKey(k){B.key=k;renderBack()}
-function renderBack(){$('bKeys').innerHTML=KEYS.map(k=>`<button class="${k[1]==B.key?'on':''}" onclick="bKey(${k[1]})">${k[0]}</button>`).join('');
- $('bMode').value=B.mode;$('bStyle').innerHTML=Object.keys(BST).map(k=>`<option value="${k}" ${k==B.style?'selected':''}>${BST[k].n}</option>`).join('');
- $('bBpm').value=B.bpm;$('bBpmV').textContent=B.bpm+' BPM';$('bBars').innerHTML=bChords().map(c=>`<div>${c}</div>`).join('');
- const pn=[0,3,5,7,10].map(x=>bNm(B.key+x)),bl=bNm(B.key+6);
- $('bInfo').innerHTML=`<p>Играйте: <b>${bNm(B.key)} минорная пентатоника</b> (${pn.join(' ')}) + блюзовая нота <b>${bl}</b>.</p><p class="mut">12 тактов по кругу. Для мажорного блюза хорошо сочетать минорную и мажорную пентатонику.</p>`;
- $('bGo').textContent=B.on?'■ СТОП':'▶ ИГРАТЬ'}
-$('bMode').onchange=e=>{B.mode=e.target.value;renderBack()};
-$('bStyle').onchange=e=>{B.style=e.target.value;B.bpm=BST[B.style].bpm;B.step=0;renderBack()};
-$('bBpm').oninput=e=>{B.bpm=+e.target.value;$('bBpmV').textContent=B.bpm+' BPM'};
-$('bVol').oninput=e=>{if(B.out)B.out.gain.value=+e.target.value};
-$('bD').onchange=e=>B.vd=e.target.checked?1:0;$('bB').onchange=e=>B.vb=e.target.checked?1:0;$('bG').onchange=e=>B.vg=e.target.checked?1:0;$('bC').onchange=e=>B.cyc=e.target.checked;
-$('bGo').onclick=()=>B.on?bStop():bPlay();
-function bFret(){cur={free:1,key:B.key,scale:'pmin',pos:-1,str:null,chord:false};show('free')}
-leds();updM();renderPath();
-</script></body></html>
+</script>
+<script src="audio.js"></script>
+<script src="home.js"></script>
+</body></html>
