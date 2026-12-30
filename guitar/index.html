@@ -6,8 +6,8 @@
 <style>
 :root{--bg:#0f1117;--card:#1a1d27;--line:#2c3040;--tx:#e8eaf0;--mut:#8b90a3;--acc:#4cc9f0;--ok:#5be37d;--bad:#ff5a5f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
-header{display:flex;gap:6px;padding:8px;background:#0b0d12;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-header button{flex:1;padding:10px 4px;font-size:14px}
+header{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0b0d12;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header button{flex:1 0 auto;padding:10px 12px;font-size:14px;white-space:nowrap}
 button,select,input{font:inherit}
 button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
 button.on,button.pri{background:var(--acc);color:#001018;border-color:var(--acc);font-weight:600}
@@ -42,9 +42,12 @@ main{max-width:1000px;margin:0 auto;padding:12px}
 .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kb button{padding:14px 0;font-size:18px;font-weight:700}
 #mDial{width:100%;accent-color:var(--acc);height:36px}
 .go{flex:1;font-size:22px;padding:16px}
+.tstr{display:flex;gap:6px;margin:12px 0}.tstr button{flex:1;padding:10px 2px;line-height:1.2}.tstr button.sel{border-color:var(--acc)}.tstr button.ok{background:#12351f;border-color:var(--ok)}
+.tnote{font-size:84px;font-weight:800;text-align:center;line-height:1;min-height:84px}.tnote.ok{color:var(--ok)}
+.cb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}.cb div{background:#141722;border:1px solid var(--line);border-radius:8px;padding:8px 2px;text-align:center}.cb div.hl{border-color:#ffd166}
 </style></head><body>
 <header>
-<button data-tab="path" class="on">Путь</button><button data-tab="lesson">Занятие</button><button data-tab="metro">Метроном</button><button data-tab="free">Гриф</button><button data-tab="stats">Итоги</button>
+<button data-tab="path" class="on">Путь</button><button data-tab="lesson">Занятие</button><button data-tab="metro">Метроном</button><button data-tab="tuner">Тюнер</button><button data-tab="circle">Круг квинт</button><button data-tab="free">Гриф</button><button data-tab="stats">Итоги</button>
 </header>
 <main>
 <section id="path"></section>
@@ -75,6 +78,16 @@ main{max-width:1000px;margin:0 auto;padding:12px}
  <div class="row" style="margin-top:12px"><label><input type="checkbox" id="auto"> Ускорение +<input type="number" id="aStep" value="2" style="width:56px"> BPM каждые <input type="number" id="aBars" value="8" style="width:56px"> тактов до <input type="number" id="bpmMax" value="100" style="width:68px"></label></div>
  <div class="row" style="margin-top:12px"><b>Тон:</b><select id="toneSel"></select><button id="toneBtn">Играть тон</button><span class="mut">A4 = 440 Гц</span></div>
 </div></section>
+<section id="tuner" class="hide"><div class="card">
+ <div class="row"><select id="tuSel"></select><label>A4 <input type="number" id="tuA" value="440" min="415" max="466" style="width:70px"> Гц</label><button id="tuMic" class="pri">Включить микрофон</button><button id="tuAuto" class="on">Авто</button></div>
+ <div class="tstr" id="tuStr"></div>
+ <div style="text-align:center"><svg viewBox="0 0 300 170" style="max-width:400px;width:100%"><path d="M54.7 95 A110 110 0 0 1 245.3 95" fill="none" stroke="#2c3040" stroke-width="12"/><path d="M143.1 40.2 A110 110 0 0 1 156.9 40.2" fill="none" stroke="#5be37d" stroke-width="12"/>
+ <g stroke="#8b90a3" stroke-width="2"><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-60 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(-30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(30 150 150)"/><line x1="150" y1="28" x2="150" y2="44" transform="rotate(60 150 150)"/></g>
+ <line x1="150" y1="150" x2="150" y2="46" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" id="needle" transform="rotate(0 150 150)"/><circle cx="150" cy="150" r="8" fill="#4cc9f0"/>
+ <text x="40" y="115" fill="#8b90a3" font-size="12">−50</text><text x="244" y="115" fill="#8b90a3" font-size="12">+50</text><text x="140" y="22" fill="#8b90a3" font-size="12">0</text></svg></div>
+ <div class="tnote" id="tuNote">—</div><div class="mut" id="tuInfo" style="text-align:center;min-height:22px"></div><div class="verd" id="tuStat">Включите микрофон и сыграйте струну</div>
+</div></section>
+<section id="circle" class="hide"><div class="card"><div id="circBig" style="text-align:center"></div></div><div class="card" id="circInfo"></div></section>
 <section id="free" class="hide"><div class="card"><div class="fb" id="fbF"></div><div class="leg mut" id="legF"></div></div><div class="card"><div id="ctlF"></div></div></section>
 <section id="stats" class="hide"></section>
 </main>
@@ -155,8 +168,8 @@ function drawCirc(i,hi){let h='<svg viewBox="-150 -150 300 300" style="max-width
 let cur=null,lab='name',T=null,tabNow='path',upd=()=>{};
 document.querySelectorAll('header button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function show(t){tabNow=t;document.querySelectorAll('header button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));
- ['path','lesson','metro','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));
- if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();if(t=='metro')updM();window.scrollTo(0,0)}
+ ['path','lesson','metro','tuner','circle','free','stats'].forEach(x=>$(x).classList.toggle('hide',x!=t));if(t!='tuner')stopRef();
+ if(t=='path')renderPath();if(t=='lesson')renderLesson();if(t=='free')renderFree();if(t=='stats')renderStats();if(t=='metro')updM();if(t=='tuner')renderTuner();if(t=='circle')renderCircle();window.scrollTo(0,0)}
 function renderPath(){const done=S.filter(s=>ST.done[s.id]).length,nx=nextIdx();
  let h=`<div class="card"><div class="row"><h2 style="flex:1">Пошаговый путь</h2><b>${done} / ${S.length}</b></div><div class="bar"><i style="width:${done/S.length*100}%"></i></div>
  <p class="mut">Следующий шаг открывается после прохождения предыдущего: задачи отмечены и проверка игры через микрофон пройдена.</p>${nx<S.length?`<button class="pri" onclick="openStep(${nx})">Продолжить: ${S[nx].title}</button>`:'<b>Все шаги пройдены!</b>'}</div>`;
@@ -272,16 +285,75 @@ function yin(b,sr){const W=2048,TM=1100;let r=0;for(let i=0;i<W;i++)r+=b[i]*b[i]
  const d=new Float32Array(TM);for(let t=1;t<TM;t++){let s=0;for(let j=0;j<W;j++){const x=b[j]-b[j+t];s+=x*x}d[t]=s}
  let run=0;for(let t=1;t<TM;t++){run+=d[t];d[t]=d[t]*t/run}
  let t=Math.max(2,Math.floor(sr/1400));for(;t<TM-1;t++){if(d[t]<.15){while(t+1<TM-1&&d[t+1]<d[t])t++;const a=d[t-1],c=d[t],e=d[t+1],den=a+e-2*c;return sr/(den?t+(a-e)/(2*den):t)}}return -1}
-let mic=false,an=null,pt=null,last=-1,cnt=0,armed=true,quiet=0,lastPc=-1;
-$('micBtn').onclick=async()=>{if(mic){mic=false;clearInterval(pt);$('micBtn').textContent='Включить микрофон';$('micBtn').classList.remove('on');$('det').textContent='микрофон выключен';return}
- try{const c=AC();await c.resume();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
- const src=c.createMediaStreamSource(s);an=c.createAnalyser();an.fftSize=4096;src.connect(an);mic=true;$('micBtn').textContent='Выключить микрофон';$('micBtn').classList.add('on');
- const buf=new Float32Array(4096);pt=setInterval(()=>{an.getFloatTimeDomainData(buf);const f=yin(buf,c.sampleRate);
-  if(f<0){quiet++;cnt=0;if(quiet>=2){armed=true;last=-1;lastPc=-1}$('det').textContent='слушаю…';$('cm').style.left='50%';return}
-  quiet=0;const mf=12*Math.log2(f/440)+69,m=Math.round(mf),cents=Math.round((mf-m)*100),pc=((m%12)+12)%12;
-  $('det').textContent=(cur?nmOf(pc):SH[pc])+Math.floor(m/12-1)+' '+(cents>0?'+':'')+cents+' ц';$('cm').style.left=(50+cents)+'%';
-  if(m==last)cnt++;else{last=m;cnt=1;if(pc!=lastPc)armed=true}
-  if(cnt>=3&&armed){armed=false;lastPc=pc;if(tabNow=='lesson')judge(m)}},90)}
- catch(e){alert('Нет доступа к микрофону: '+e.message+'. Откройте страницу по https и разрешите микрофон.')}};
+let mic=false,an=null,pt=null,mstream=null,last=-1,cnt=0,armed=true,quiet=0,lastPc=-1;
+function micUI(){const t=mic?'Выключить микрофон':'Включить микрофон';$('micBtn').textContent=t;$('tuMic').textContent=t;$('micBtn').classList.toggle('on',mic);if(!mic){$('det').textContent='микрофон выключен'}}
+async function micOn(){if(mic)return;try{const c=AC();await c.resume();mstream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ const src=c.createMediaStreamSource(mstream);an=c.createAnalyser();an.fftSize=4096;src.connect(an);mic=true;micUI();
+ const buf=new Float32Array(4096);pt=setInterval(()=>{an.getFloatTimeDomainData(buf);const f=yin(buf,c.sampleRate);if(tabNow=='tuner')tunerFrame(f);else if(tabNow=='lesson')lessonFrame(f)},70)}
+ catch(e){alert('Нет доступа к микрофону: '+e.message+'. Откройте страницу по https и разрешите микрофон.')}}
+function micOff(){mic=false;clearInterval(pt);if(mstream)mstream.getTracks().forEach(t=>t.stop());micUI()}
+$('micBtn').onclick=()=>mic?micOff():micOn();$('tuMic').onclick=()=>mic?micOff():micOn();
+function lessonFrame(f){if(f<0){quiet++;cnt=0;if(quiet>=2){armed=true;last=-1;lastPc=-1}$('det').textContent='слушаю…';$('cm').style.left='50%';return}
+ quiet=0;const mf=12*Math.log2(f/440)+69,m=Math.round(mf),cents=Math.round((mf-m)*100),pc=((m%12)+12)%12;
+ $('det').textContent=(cur?nmOf(pc):SH[pc])+Math.floor(m/12-1)+' '+(cents>0?'+':'')+cents+' ц';$('cm').style.left=(50+cents)+'%';
+ if(m==last)cnt++;else{last=m;cnt=1;if(pc!=lastPc)armed=true}
+ if(cnt>=3&&armed){armed=false;lastPc=pc;judge(m)}}
+const TUNINGS=[['Стандарт E A D G B E',[40,45,50,55,59,64]],['Drop D',[38,45,50,55,59,64]],['Полтона вниз (Eb)',[39,44,49,54,58,63]],['Тон вниз (D)',[38,43,48,53,57,62]],['DADGAD',[38,45,50,55,57,62]],['Open G',[38,43,50,55,59,62]],['Open D',[38,45,50,54,57,62]]];
+const TU={tun:0,auto:true,str:0,a4:440,hist:[],q:0,ema:null,cur:-1};
+const tFr=m=>TU.a4*Math.pow(2,(m-69)/12),tNames=()=>TU.tun==2?FL:SH;
+let refT=null;
+function stopRef(){if(refT){try{refT.stop()}catch(e){}refT=null}}
+function playRef(i){const c=AC();c.resume();stopRef();const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.value=tFr(TUNINGS[TU.tun][1][i]);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g).connect(c.destination);o.start();o.stop(t+3.1);refT=o}
+function renderTuStr(){const T0=TUNINGS[TU.tun][1],nm=tNames();$('tuStr').innerHTML=T0.map((m,i)=>`<button data-i="${i}" class="${!TU.auto&&TU.str==i?'sel':''} ${TU.cur==i?'ok':''}">${6-i}<br><b>${nm[m%12]}${Math.floor(m/12)-1}</b></button>`).join('');
+ $('tuStr').querySelectorAll('button').forEach(b=>b.onclick=()=>{TU.auto=false;TU.str=+b.dataset.i;TU.hist=[];TU.ema=null;$('tuAuto').classList.remove('on');renderTuStr();playRef(TU.str)});
+ $('tuAuto').classList.toggle('on',TU.auto)}
+function renderTuner(){$('tuSel').innerHTML=TUNINGS.map((t,i)=>`<option value="${i}" ${i==TU.tun?'selected':''}>${t[0]}</option>`).join('');
+ $('tuSel').onchange=e=>{TU.tun=+e.target.value;TU.hist=[];TU.ema=null;renderTuStr()};
+ $('tuA').onchange=e=>{TU.a4=Math.max(415,Math.min(466,+e.target.value||440))};
+ $('tuAuto').onclick=()=>{TU.auto=true;TU.hist=[];TU.ema=null;renderTuStr()};renderTuStr()}
+function setNeedle(c,ok){$('needle').setAttribute('transform','rotate('+(Math.max(-50,Math.min(50,c))*1.2)+' 150 150)');$('needle').setAttribute('stroke',ok?'#5be37d':'#4cc9f0')}
+const medOf=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+function tunerFrame(f){const T0=TUNINGS[TU.tun][1],nm=tNames();
+ if(f<0){TU.q++;if(TU.q>12){$('tuNote').textContent='—';$('tuNote').className='tnote';$('tuInfo').textContent='';setNeedle(0,false);$('tuStat').textContent='Сыграйте струну';$('tuStat').className='verd';TU.hist=[];TU.ema=null;if(TU.cur!=-1){TU.cur=-1;renderTuStr()}}return}
+ TU.q=0;if(TU.hist.length&&Math.abs(f/TU.hist[TU.hist.length-1]-1)>.06){TU.hist=[];TU.ema=null}
+ TU.hist.push(f);if(TU.hist.length>5)TU.hist.shift();const fm=medOf(TU.hist);
+ let idx=-1,ff=fm,best=1e9;(TU.auto?T0.map((_,i)=>i):[TU.str]).forEach(i=>{[fm,fm*2,fm/2].forEach((x,v)=>{const c=Math.abs(1200*Math.log2(x/tFr(T0[i])))+(v?120:0);if(c<best){best=c;idx=i;ff=x}})});
+ const m=T0[idx],ft=tFr(m),c=1200*Math.log2(ff/ft);TU.ema=TU.ema==null?c:TU.ema+.4*(c-TU.ema);const e=TU.ema,ok=Math.abs(e)<=3;
+ const mm=Math.round(12*Math.log2(ff/TU.a4)+69);
+ $('tuNote').textContent=nm[m%12];$('tuNote').className='tnote'+(ok?' ok':'');setNeedle(e,ok);
+ $('tuInfo').textContent='Струна '+(6-idx)+' · '+ff.toFixed(1)+' Гц (цель '+ft.toFixed(1)+' Гц) · '+(e>0?'+':'')+e.toFixed(1)+' ц · звучит '+nm[((mm%12)+12)%12]+(Math.floor(mm/12)-1);
+ $('tuStat').textContent=ok?'В строю ✓':(e<0?'Низко: подтяните ↑':'Высоко: ослабьте ↓');$('tuStat').className='verd '+(ok?'ok':Math.abs(e)>15?'bad':'');
+ const nc=ok?idx:-1;if(nc!=TU.cur){TU.cur=nc;renderTuStr()}}
+const LET=['C','D','E','F','G','A','B'],LPC=[0,2,4,5,7,9,11];
+const pcOf=n=>((LPC[LET.indexOf(n[0])]+n.slice(1).split('#').length-n.slice(1).split('b').length)%12+12)%12;
+function spell(tn,iv){const li=LET.indexOf(tn[0]),tp=pcOf(tn);return iv.map((x,k)=>{const l=(li+k)%7;let d=(((tp+x)%12-LPC[l])%12+12)%12;if(d>6)d-=12;return LET[l]+(d>0?'#'.repeat(d):'b'.repeat(-d))})}
+const ROM=['I','II','III','IV','V','VI','VII'];
+let CS={i:0,minor:false};
+function selCirc(i,mn){CS={i:i,minor:mn};renderCircle()}
+function circData(){const k=CIRC[CS.i],mn=CS.minor,tn=mn?k[1].slice(0,-1):k[0],iv=mn?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],sc=spell(tn,iv);
+ const ch=sc.map((n,d)=>{const r=pcOf(n),t=(pcOf(sc[(d+2)%7])-r+12)%12,f=(pcOf(sc[(d+4)%7])-r+12)%12,q=t==4&&f==7?'':t==3&&f==7?'m':t==3&&f==6?'°':t==4&&f==8?'+':'?';
+  return {n:n+(q=='m'?'m':q=='°'?'dim':q=='+'?'aug':''),r:q==''||q=='+'?ROM[d]+(q=='+'?'+':''):ROM[d].toLowerCase()+(q=='°'?'°':'')}});
+ return {k,mn,tn,sc,ch}}
+function renderCircle(){const V=(CS.i+1)%12,IV=(CS.i+11)%12;
+ let h='<svg viewBox="0 0 360 360" style="max-width:420px;width:100%"><circle cx="180" cy="180" r="174" fill="#12151d" stroke="#2c3040"/><circle cx="180" cy="180" r="118" fill="#1a1d27" stroke="#2c3040"/><circle cx="180" cy="180" r="72" fill="#12151d" stroke="#2c3040"/>';
+ CIRC.forEach((k,j)=>{const a=(-90+30*j)*Math.PI/180,co=Math.cos(a),si=Math.sin(a),sel=j==CS.i,nb=j==V||j==IV;
+  [[0,k[0],145,false],[1,k[1],96,true]].forEach(r=>{const on=sel&&r[3]==CS.minor,rel=sel&&r[3]!=CS.minor,amb=nb&&r[3]==CS.minor;
+   const fill=on?'#4cc9f0':amb?'#6b5516':rel?'#1f4455':'#222737';
+   h+=`<g onclick="selCirc(${j},${r[3]})" style="cursor:pointer"><circle cx="${180+co*r[2]}" cy="${180+si*r[2]}" r="${r[3]?20:24}" fill="${fill}"/><text x="${180+co*r[2]}" y="${180+si*r[2]+5}" text-anchor="middle" font-size="${r[3]?13:16}" font-weight="700" fill="${on?'#001018':'#e8eaf0'}">${r[1]}</text></g>`});
+  });
+ const d=circData(),sg=CIRC[CS.i][2];
+ h+=`<text x="180" y="176" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eaf0">${d.tn}${d.mn?' m':''}</text><text x="180" y="198" text-anchor="middle" font-size="13" fill="#8b90a3">${sigTxt(sg)}</text></svg>`;
+ $('circBig').innerHTML=h+'<div class="mut">Нажмите на тональность. Жёлтые соседи: IV и V ступени.</div>';
+ const ord=sg>0?['F','C','G','D','A','E','B'].slice(0,sg):['B','E','A','D','G','C','F'].slice(0,-sg);
+ const dom=d.mn?CIRC[V][1]:CIRC[V][0],sub=d.mn?CIRC[IV][1]:CIRC[IV][0],rel=d.mn?CIRC[CS.i][0]+' мажор':CIRC[CS.i][1]+' (минор)';
+ $('circInfo').innerHTML=`<h2>${d.tn} ${d.mn?'минор (натуральный)':'мажор'}</h2><p>Знаки при ключе: <b>${sigTxt(sg)}</b>${ord.length?' ('+ord.join(' ')+')':''}. Параллельная тональность: <b>${rel}</b>.</p>
+ <p>Доминанта (V по кругу вправо): <b>${dom}</b> · Субдоминанта (IV влево): <b>${sub}</b></p><p>Ноты гаммы: <b>${d.sc.join(' ')}</b></p>
+ <div class="cb">${d.ch.map((c,k)=>`<div class="${k==3||k==4?'hl':''}"><div class="mut" style="border:0;padding:0;background:none">${c.r}</div><b>${c.n}</b></div>`).join('')}</div>
+ <div class="row"><button class="pri" onclick="playScale()">▶ Сыграть гамму</button><button onclick="toFret()">Показать на грифе</button></div>`}
+function playScale(){const d=circData(),c=AC();c.resume();const iv=d.mn?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12],r=60+pcOf(d.tn);
+ iv.forEach((x,k)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+.05+k*.42;o.type='triangle';o.frequency.value=440*Math.pow(2,(r+x-69)/12);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.45)})}
+function toFret(){const d=circData();cur={free:1,key:pcOf(d.tn),scale:d.mn?'aeolian':'major',pos:-1,str:null,chord:false};show('free')}
 leds();updM();renderPath();
 </script></body></html>
