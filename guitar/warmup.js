@@ -19,3 +19,4 @@ function tileHtml(t,i){return `<div class='tile' data-go='${t[0]}'><svg width='4
 {const og=goTile;goTile=function(t){if(t=='warmup'){openStep(FIRST(8));return}og(t)}}
 HOME.push(['warmup','Разминка','12-14 минут: беглость и точность пальцев',`<path d='M8 36h8V24h8v-8h8V8h8'/><circle cx='8' cy='36' r='2.5' fill='#ffd400'/>`]);
 renderHome();
+{const s=document.createElement('script');s.src='layout.js';document.body.appendChild(s)}
