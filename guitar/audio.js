@@ -81,4 +81,4 @@ $('bVol').oninput=e=>{if(B.out)B.out.gain.value=+e.target.value};
 $('bD').onchange=e=>B.vd=e.target.checked?1:0;$('bB').onchange=e=>B.vb=e.target.checked?1:0;$('bG').onchange=e=>B.vg=e.target.checked?1:0;$('bC').onchange=e=>B.cyc=e.target.checked;
 $('bGo').onclick=()=>B.on?bStop():bPlay();
 function bFret(){cur={free:1,key:B.key,scale:BST[B.style].sc,pos:-1,str:null,chord:false};show('free')}
-addEventListener('load',()=>{const s=document.createElement('script');s.src='more.js';document.body.appendChild(s)});
+addEventListener('load',()=>{const L=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.body.appendChild(s)});L('more.js').then(()=>L('warmup.js'))});
