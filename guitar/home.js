@@ -30,11 +30,12 @@ const xs=document.createElement('style');xs.textContent=`.noanim *{animation:non
 .pg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pg button{text-align:left}.pg small{display:block;color:var(--mut)}
 .set label.chk{cursor:pointer}.set h3{color:var(--acc)}`;document.head.appendChild(xs);
 let _un=false;
-function unlockAudio(){if(_un)return;_un=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function setAS(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+function unlockAudio(){if(_un)return;_un=true;setAS(mic?'play-and-record':'playback');
  try{const a=document.createElement('audio');a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';a.loop=true;a.play().catch(()=>{})}catch(e){}}
 let micOff0=false,micBusy=false,micFail=false;
-{const o=micOff;micOff=function(){o();micOff0=true}}
-{const o=micOn;micOn=async function(){micOff0=false;return o()}}
+{const o=micOff;micOff=function(){o();micOff0=true;setAS('playback')}}
+{const o=micOn;micOn=async function(){micOff0=false;setAS('play-and-record');try{await o()}finally{if(!mic)setAS('playback')}}}
 {const o=micUI;micUI=function(){o();const b=$('hMic');if(b)b.classList.toggle('on',mic)}}
 document.addEventListener('pointerdown',()=>{unlockAudio();try{AC().resume()}catch(e){}
  if(CFG.micAlways&&!mic&&!micOff0&&!micBusy&&!micFail){micBusy=true;micOn().then(()=>{if(!mic)micFail=true}).catch(()=>{micFail=true}).then(()=>{micBusy=false})}},true);
