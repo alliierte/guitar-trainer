@@ -1,9 +1,24 @@
+SC.blues={n:'Блюзовая гамма',iv:[0,3,5,6,7,10],par:3};
+SC.hmin={n:'Гармонический минор',iv:[0,2,3,5,7,8,11],par:3,ch:'Минор с натуральной 7-й ступенью: драматичный восточный оттенок.'};
+SC.phrdom={n:'Фригийский доминантный',iv:[0,1,4,5,7,8,10],par:0,ch:'Фригийский с большой терцией: фламенко.'};
+SC.chrom={n:'Хроматика',iv:[0,1,2,3,4,5,6,7,8,9,10,11],par:0};
 const B={on:false,key:9,mode:'maj',style:'shuf',bpm:100,step:0,bar:0,nt:0,vd:1,vb:1,vg:1,cyc:false,tm:null,out:null,cache:{}};
-const BST={shuf:{n:'Шафл (blues rock)',bpm:100,spb:12,kick:[0,6],snare:[3,9],hat:[0,2,3,5,6,8,9,11],gh:[5,11],shuf:1,gtr:[0,2,3,5,6,8,9,11],acc:[0,6],gd:1.6,bs:[0,3,6,9],bm:[0,4,7,9],bn:[0,3,7,10],bd:2.6},
-slow:{n:'Медленный блюз 12/8',bpm:62,spb:12,kick:[0,6],snare:[3,9],hat:[0,3,6,9],sus:1,gtr:[0,6,9],acc:[0,6],gd:4.5,bs:[0,6,9],bm:[0,7,9],bn:[0,7,10],bd:5},
-rock:{n:'Рок-блюз (прямые восьмые)',bpm:112,spb:8,kick:[0,3,4],snare:[2,6],hat:[0,1,2,3,4,5,6,7],gh:[7],open:[3,7],gtr:[0,1,2,3,4,5,6,7],acc:[0,4],gd:.9,bs:[0,1,2,3,4,5,6,7],bm:[0,0,0,12,0,0,0,10],bn:[0,0,0,12,0,0,0,10],bd:.9},
-boog:{n:'Буги-шафл',bpm:128,spb:12,kick:[0,6],snare:[3,9],hat:[0,2,3,5,6,8,9,11],gh:[5,11],sus:1,gtr:[0,6],acc:[0,6],gd:3.5,bs:[0,2,3,5,6,8,9,11],bm:[0,4,7,9,10,9,7,4],bn:[0,3,7,8,10,8,7,3],bd:1.7}};
-const FORM={maj:[0,0,0,0,5,5,0,0,7,5,0,7],min:[0,0,0,0,5,5,0,0,8,7,0,7]};
+const CT={'7':[0,4,7,10],'m7':[0,3,7,10],'maj7':[0,4,7,11],'':[0,4,7],'m':[0,3,7],'5':[0,7,12],'9':[0,4,7,10,14],'m9':[0,3,7,10,14]};
+const BL={maj:[[0,'7'],[0,'7'],[0,'7'],[0,'7'],[5,'7'],[5,'7'],[0,'7'],[0,'7'],[7,'7'],[5,'7'],[0,'7'],[7,'7']],min:[[0,'m7'],[0,'m7'],[0,'m7'],[0,'m7'],[5,'m7'],[5,'m7'],[0,'m7'],[0,'m7'],[8,'7'],[7,'7'],[0,'m7'],[7,'7']]};
+const E8=[0,1,2,3,4,5,6,7],E12=[0,2,3,5,6,8,9,11];
+const BST={
+shuf:{n:'Блюз-шафл',bpm:100,spb:12,p:BL,k:[0,6],s:[3,9],h:E12,gh:[5,11],g:'leg',shuf:1,gs:E12,ac:[0,6],bs:[0,3,6,9],bm:[0,4,7,9],bn:[0,3,7,10],bd:2.6,fill:1,sc:'blues',info:'12 тактов блюза в тройном шафле. Играйте блюзовую гамму, оставляйте паузы, на смене аккорда целитесь в его терцию.'},
+slow:{n:'Медленный блюз 12/8',bpm:62,spb:12,p:BL,k:[0,6],s:[3,9],h:[0,3,6,9],g:'leg',sus:1,gs:[0,6,9],ac:[0,6],bs:[0,6,9],bm:[0,7,9],bn:[0,7,10],bd:5,fill:1,sc:'blues',info:'Тягучий блюз. Длинные ноты, вибрато и подтяжки звучат здесь лучше всего.'},
+rock:{n:'Рок-блюз (прямые восьмые)',bpm:112,spb:8,p:BL,k:[0,3,4],s:[2,6],h:E8,gh:[7],o:[3,7],g:'leg',gs:E8,ac:[0,4],bs:E8,bm:[0,0,0,12,0,0,0,10],bn:[0,0,0,12,0,0,0,10],bd:.9,fill:1,sc:'blues',info:'Блюз-рок на прямых восьмых: больше драйва, меньше свинга.'},
+boog:{n:'Буги-шафл',bpm:128,spb:12,p:BL,k:[0,6],s:[3,9],h:E12,gh:[5,11],g:'leg',sus:1,gs:[0,6],ac:[0,6],bs:E12,bm:[0,4,7,9,10,9,7,4],bn:[0,3,7,8,10,8,7,3],bd:1.7,fill:1,sc:'blues',info:'Бегущий бас в стиле буги. Играйте быстрые повторяющиеся фразы.'},
+crock:{n:'Классик-рок (I-bVII-IV)',bpm:118,spb:8,p:[[0,''],[10,''],[5,''],[0,'']],k:[0,3,4],s:[2,6],h:E8,g:'power',gs:E8,ac:[0,4],bs:E8,bt:['r','r','r','r','r','r','r','5'],bd:.9,fill:1,sc:'mixolydian',info:'Аккорды I-bVII-IV: фирменный рок-ход. Над ним звучит миксолидийский лад (мажор с b7) и мажорная пентатоника.'},
+funk:{n:'Фанк (дорийский)',bpm:98,spb:16,p:[[0,'m9'],[0,'m9'],[5,'9'],[0,'m9']],k:[0,3,6,10],s:[4,12],gh:[7,9,14,15],h:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],o:[14],g:'funk',gs:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],ac:[0,3,6,10,12],bs:[0,3,6,8,10,12,14],bt:['r','r','8','5','7','r','5'],bd:.6,sc:'dorian',info:'Минорный вамп Am9-D9 на шестнадцатых. Играйте короткие синкопированные фразы в дорийском ладу, паузы так же важны, как ноты.'},
+jazz:{n:'Джаз-свинг (ii-V-I)',bpm:120,spb:12,p:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'7'],[4,'m7'],[9,'7'],[2,'m7'],[7,'7']],k:[0,3,6,9],kv:.3,r:[0,3,5,6,9,11],hf:[3,9],g:'jazz',gs:[0,3,6,9],bs:[0,3,6,9],bt:['r','3','5','a'],bd:2.6,dv:.8,nofill:1,sc:'major',info:'Аккорды I-vi-ii-V и iii-VI7-ii-V. Лад меняется вместе с аккордом: m7 - дорийский, 7 - миксолидийский, maj7 - ионийский или лидийский. Сначала играйте только аккордовые тоны 1-3-5-7.'},
+pop:{n:'Поп (I-V-vi-IV)',bpm:104,spb:8,p:[[0,''],[7,''],[9,'m'],[5,'']],k:[0,3,4],s:[2,6],h:E8,g:'strum',gs:[0,2,3,5,6,7],ac:[0,4],bs:E8,bt:['r','r','r','r','r','r','r','r'],bd:.9,fill:1,sc:'pmaj',info:'Самая популярная поп-последовательность. Мелодия на мажорной пентатонике, фразы по 2 такта.'},
+reggae:{n:'Регги (one drop)',bpm:76,spb:8,p:[[0,''],[5,''],[0,''],[7,'']],k:[4],s:[4],h:E8,g:'skank',gs:[1,3,5,7],ac:[1,5],bs:[0,3,4,7],bt:['r','5','r','3'],bd:1.6,nofill:1,sc:'mixolydian',info:'Гитара играет на слабых долях (скэнк), бас ведёт мелодию. Играйте простые фразы с паузами.'},
+metal:{n:'Метал (фригийский)',bpm:140,spb:8,p:[[0,'5'],[0,'5'],[1,'5'],[0,'5']],k:[0,1,3,4,5,7],s:[2,6],h:E8,o:[],g:'power',gv:1.15,gs:E8,ac:[0,4],bs:E8,bt:['r','r','r','r','r','r','r','r'],bd:.8,fill:1,sc:'phrygian',info:'Тяжёлый ритм на низких струнах. Малая секунда над тоникой (b2) даёт фригийский звук.'},
+ballad:{n:'Баллада / фламенко (Am-G-F-E)',bpm:72,spb:8,p:[[0,'m'],[10,''],[8,''],[7,'']],k:[0],s:[4],g:'arp',gs:E8,dv:.6,bs:[0,4],bt:['r','5'],bd:3,nofill:1,sc:'hmin',info:'Андалузская каденция: i-bVII-bVI-V. На последнем мажорном аккорде звучит гармонический минор и фригийский доминантный лад.'}
+};
 function mkBuf(c,a){const b=c.createBuffer(1,a.length,c.sampleRate);b.getChannelData(0).set(a);return b}
 function drumBufs(c){const sr=c.sampleRate,r=Math.random;let n=Math.floor(.45*sr),a=new Float32Array(n),ph=0;
  for(let i=0;i<n;i++){const t=i/sr;ph+=2*Math.PI*(46+95*Math.exp(-t*38))/sr;a[i]=Math.tanh(1.6*(Math.sin(ph)*Math.exp(-t*8)+(r()*2-1)*Math.exp(-t*900)*.35))}B.kb=mkBuf(c,a);
@@ -21,36 +36,49 @@ function ens(c,m,ty){const k=m+ty;if(!B.cache[k])B.cache[k]=ty=='g'?ks(c,m,1.5,1
 function pb(c,buf,t,v,rate,dest,send){const s=c.createBufferSource(),g=c.createGain();s.buffer=buf;s.playbackRate.value=rate||1;g.gain.value=v;s.connect(g);g.connect(dest);if(send)g.connect(B.rs);s.start(t)}
 function bus(){if(!B.out){const c=AC(),o=c.createGain();o.gain.value=+$('bVol').value;const cp=c.createDynamicsCompressor();
 cp.threshold.value=-16;cp.ratio.value=3;o.connect(cp);cp.connect(c.destination);B.out=o;B.cache={};drumBufs(c);
- const rv=c.createConvolver(),L=Math.floor(1.3*c.sampleRate),ib=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);let l=0;for(let i=0;i<L;i++){l+=.35*((Math.random()*2-1)-l);d[i]=l*Math.pow(1-i/L,3)}}
- rv.buffer=ib;const rs=c.createGain(),ro=c.createGain();rs.gain.value=.5;ro.gain.value=.3;rs.connect(rv);rv.connect(ro);ro.connect(cp);B.rs=rs;
- const gi=c.createGain();gi.gain.value=.5;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;const ws=c.createWaveShaper(),k=new Float32Array(1024);for(let i=0;i<1024;i++)k[i]=Math.tanh(5*(i/512-1));ws.curve=k;ws.oversample='4x';
- const pk=c.createBiquadFilter();pk.type='peaking';pk.frequency.value=900;pk.gain.value=4;pk.Q.value=.8;const l1=c.createBiquadFilter();l1.type='lowpass';l1.frequency.value=4200;const go=c.createGain();go.gain.value=.55;
- gi.connect(hp);hp.connect(ws);ws.connect(pk);pk.connect(l1);l1.connect(go);go.connect(o);go.connect(rs);B.gi=gi;
- const bi=c.createGain(),bl=c.createBiquadFilter();bl.type='lowpass';bl.frequency.value=1200;bi.gain.value=1.1;bi.connect(bl);bl.connect(o);B.bi=bi}return B.out}
+ const rs=c.createGain();B.rs=rs;const gi=c.createGain();gi.connect(o);B.gi=gi;const bi=c.createGain();bi.connect(o);B.bi=bi}return B.out}
 const kick=(t,v)=>pb(AC(),B.kb,t,.95*v,1,B.out,0),snare=(t,v)=>pb(AC(),B.sb,t,.6*v,1+(Math.random()-.5)*.03,B.out,1),hat=(t,v,o)=>pb(AC(),o?B.ho:B.hc,t,.35*v,1+(Math.random()-.5)*.02,B.out,0);
 const gnote=(t,m,pm,v)=>{const c=AC(),o=ens(c,m,pm?'p':'g');pb(c,o.b,t,v,o.rate,B.gi,0)},bnote=(t,m,sh,v)=>{const c=AC(),o=ens(c,m,sh?'bs':'b');pb(c,o.b,t,v,o.rate,B.bi,0)};
 const bFlat=()=>[1,3,5,8,10].includes(B.key),bNm=pc=>(bFlat()?FL:SH)[((pc%12)+12)%12];
-const bChords=()=>FORM[B.mode].map(o=>bNm(B.key+o)+(B.mode=='min'&&(o==0||o==5)?'m7':'7'));
-function bTick(){const c=AC();while(B.nt<c.currentTime+.15){const s=BST[B.style],n=s.spb,st=B.step,bar=B.bar,sd=60/B.bpm/(n/4),off=FORM[B.mode][bar],root=(B.key+off)%12,tt=()=>Math.max(c.currentTime+.001,B.nt+(Math.random()-.5)*.008),vr=()=>.85+Math.random()*.3,mj=B.mode=='maj';
- if(B.vd){if(s.kick.includes(st))kick(tt(),vr());if(s.snare.includes(st)||(bar==11&&st>=n*3/4&&st%2==0))snare(tt(),vr());else if((s.gh||[]).includes(st))snare(tt(),.22*vr());if(s.hat.includes(st))hat(tt(),(s.acc.includes(st)?1:.55)*vr(),(s.open||[]).includes(st))}
- if(B.vg&&s.gtr.includes(st)){const r=48+((root-48)%12+12)%12,acc=s.acc.includes(st),iv=s.sus?(mj?[0,7,10,16]:[0,7,10,15]):s.shuf&&st%3==2?(mj?[0,9,12]:[0,10,12]):[0,7,12],v=(acc?1:.7)*vr(),t0=tt();iv.forEach((x,j)=>gnote(t0+j*.011,r+x,!s.sus&&!acc,v))}
- if(B.vb){const i=s.bs.indexOf(st);if(i>=0){const r=28+((root-28)%12+12)%12;bnote(tt(),r+(mj?s.bm:s.bn)[i],s.bd*sd<.45,vr())}}
+const pg=()=>{const p=BST[B.style].p;return Array.isArray(p)?p:(p[B.mode]||p.maj)};
+const bChords=()=>pg().map(c=>bNm(B.key+c[0])+c[1]);
+function bassOff(t,cs){return t=='r'?0:t=='3'?cs[1]:t=='5'?7:t=='7'?(cs[3]||10):t=='8'?12:t=='6'?(cs[1]==3?8:9):0}
+function bTick(){const c=AC();while(B.nt<c.currentTime+.15){const s=BST[B.style],P=pg(),n=s.spb,st=B.step,bar=B.bar%P.length,sd=60/B.bpm/(n/4),ch=P[bar],nx=P[(bar+1)%P.length],cs=CT[ch[1]],root=(B.key+ch[0])%12,
+ tt=()=>Math.max(c.currentTime+.001,B.nt+(Math.random()-.5)*.008),vr=()=>.85+Math.random()*.3,mj=B.mode=='maj',dv=s.dv||1,has=(a,x)=>a&&a.includes(x),acc=has(s.ac,st);
+ if(B.vd){if(has(s.k,st))kick(tt(),vr()*dv*(s.kv||1));
+  if(has(s.s,st)||(s.fill&&bar==P.length-1&&st>=n*3/4&&st%2==0))snare(tt(),vr()*dv);else if(has(s.gh,st))snare(tt(),.22*vr()*dv);
+  if(has(s.h,st))hat(tt(),(acc?1:.55)*vr()*dv,has(s.o,st));if(has(s.r,st))hat(tt(),.3*vr()*dv,1);if(has(s.hf,st))hat(tt(),.7*vr()*dv,0)}
+ if(B.vg&&has(s.gs,st)){const r=48+((root-48)%12+12)%12,th=cs[1],sv=cs[3]||10,v0=(acc?1:.7)*vr(),t0=tt(),G=s.g;let L=[];
+  if(G=='leg'){const iv=s.sus?(mj?[0,7,10,16]:[0,7,10,15]):s.shuf&&st%3==2?(mj?[0,9,12]:[0,10,12]):[0,7,12];L=iv.map(x=>[x,!s.sus&&!acc,v0])}
+  else if(G=='power')L=[0,7,12].map(x=>[x,!acc,v0*(s.gv||1)]);
+  else if(G=='strum')L=[0,7,12,th+12].map(x=>[x,false,v0]);
+  else if(G=='skank')L=[12+th,19,12+sv].map(x=>[x,true,v0*.9]);
+  else if(G=='jazz')L=[th,7,sv].map(x=>[x,true,.55*vr()]);
+  else if(G=='funk')L=acc?[0,7,sv,th+12].map(x=>[x,false,v0]):[19,sv+12].map(x=>[x,true,.35]);
+  else if(G=='arp'){const q=[0,7,12,th+12,19,th+12,12,7];L=[[q[s.gs.indexOf(st)%8],false,.8*vr()]]}
+  L.forEach((a,j)=>gnote(t0+(G=='arp'?0:j*.011),r+a[0],a[1],a[2]))}
+ if(B.vb){const i=(s.bs||[]).indexOf(st);if(i>=0){const r=28+((root-28)%12+12)%12;let m;
+  if(s.bm)m=r+(mj?s.bm:s.bn)[i];else{const t=s.bt[i];if(t=='a'){const nr=(B.key+nx[0])%12;m=28+((nr-28)%12+12)%12-1;if(m<30)m+=12}else m=r+bassOff(t,cs)}
+  bnote(tt(),m,s.bd*sd<.45,vr())}}
  if(st==0){const bb=bar;setTimeout(()=>hiBar(bb),Math.max(0,(B.nt-c.currentTime)*1000))}
- B.nt+=sd;B.step++;if(B.step>=n){B.step=0;B.bar=(bar+1)%12;if(B.bar==0&&B.cyc){B.key=(B.key+7)%12;setTimeout(renderBack,Math.max(0,(B.nt-c.currentTime)*1000))}}}}
+ B.nt+=sd;B.step++;if(B.step>=n){B.step=0;B.bar=(bar+1)%P.length;if(B.bar==0&&B.cyc){B.key=(B.key+7)%12;setTimeout(renderBack,Math.max(0,(B.nt-c.currentTime)*1000))}}}}
 function hiBar(i){document.querySelectorAll('#bBars div').forEach((d,k)=>d.classList.toggle('cur',B.on&&k==i))}
-function bPlay(){const c=AC();c.resume();bus();B.on=true;B.step=0;B.bar=0;B.nt=c.currentTime+.1;B.tm=setInterval(bTick,25);$('bGo').textContent='■ СТОП';$('bGo').classList.remove('pri')}
+function bPlay(){const c=AC();c.resume();bus();B.on=true;B.step=0;B.bar=0;B.nt=c.currentTime+.1;clearInterval(B.tm);B.tm=setInterval(bTick,25);$('bGo').textContent='■ СТОП';$('bGo').classList.remove('pri')}
 function bStop(){B.on=false;clearInterval(B.tm);hiBar(-1);$('bGo').textContent='▶ ИГРАТЬ';$('bGo').classList.add('pri')}
 function bKey(k){B.key=k;renderBack()}
-function renderBack(){$('bKeys').innerHTML=KEYS.map(k=>`<button class="${k[1]==B.key?'on':''}" onclick="bKey(${k[1]})">${k[0]}</button>`).join('');
- $('bMode').value=B.mode;$('bStyle').innerHTML=Object.keys(BST).map(k=>`<option value="${k}" ${k==B.style?'selected':''}>${BST[k].n}</option>`).join('');
+function renderBack(){const s=BST[B.style];
+ $('bKeys').innerHTML=KEYS.map(k=>`<button class='${k[1]==B.key?'on':''}' onclick='bKey(${k[1]})'>${k[0]}</button>`).join('');
+ const ml=$('bMode').closest('label');if(ml)ml.style.display=Array.isArray(s.p)?'none':'';$('bMode').value=B.mode;
+ $('bStyle').innerHTML=Object.keys(BST).map(k=>`<option value='${k}' ${k==B.style?'selected':''}>${BST[k].n}</option>`).join('');
  $('bBpm').value=B.bpm;$('bBpmV').textContent=B.bpm+' BPM';$('bBars').innerHTML=bChords().map(c=>`<div>${c}</div>`).join('');
- const pn=[0,3,5,7,10].map(x=>bNm(B.key+x)),bl=bNm(B.key+6);
- $('bInfo').innerHTML=`<p>Играйте: <b>${bNm(B.key)} минорная пентатоника</b> (${pn.join(' ')}) + блюзовая нота <b>${bl}</b>.</p><p class="mut">12 тактов по кругу. Для мажорного блюза хорошо сочетать минорную и мажорную пентатонику.</p>`;
+ const sc=SC[s.sc],nm=sc.iv.map(x=>bNm(B.key+x));
+ $('bInfo').innerHTML=`<p><b>${s.n}</b>. ${s.info}</p><p>Гамма для соло: <b>${bNm(B.key)} ${sc.n.toLowerCase()}</b> (${nm.join(' ')})</p>`;
  $('bGo').textContent=B.on?'■ СТОП':'▶ ИГРАТЬ'}
 $('bMode').onchange=e=>{B.mode=e.target.value;renderBack()};
-$('bStyle').onchange=e=>{B.style=e.target.value;B.bpm=BST[B.style].bpm;B.step=0;renderBack()};
+$('bStyle').onchange=e=>{B.style=e.target.value;B.bpm=BST[B.style].bpm;B.step=0;B.bar=0;renderBack()};
 $('bBpm').oninput=e=>{B.bpm=+e.target.value;$('bBpmV').textContent=B.bpm+' BPM'};
 $('bVol').oninput=e=>{if(B.out)B.out.gain.value=+e.target.value};
 $('bD').onchange=e=>B.vd=e.target.checked?1:0;$('bB').onchange=e=>B.vb=e.target.checked?1:0;$('bG').onchange=e=>B.vg=e.target.checked?1:0;$('bC').onchange=e=>B.cyc=e.target.checked;
 $('bGo').onclick=()=>B.on?bStop():bPlay();
-function bFret(){cur={free:1,key:B.key,scale:'pmin',pos:-1,str:null,chord:false};show('free')}
+function bFret(){cur={free:1,key:B.key,scale:BST[B.style].sc,pos:-1,str:null,chord:false};show('free')}
+addEventListener('load',()=>{const s=document.createElement('script');s.src='more.js';document.body.appendChild(s)});
